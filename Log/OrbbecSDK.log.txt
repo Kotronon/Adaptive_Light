@@ -1,0 +1,835 @@
+[11/30 13:30:39.251226][info][435079][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[11/30 13:30:39.251336][info][435079][MacUsbPal.cpp:213] Create PollingDeviceWatcher!
+[11/30 13:30:39.251339][info][435079][DeviceManager.cpp:25] Current found device(s): (0)
+[11/30 13:30:39.251353][info][435079][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 13:30:40.275852][info][435079][DeviceManager.cpp:25] Current device(s) list: (0)
+[11/30 13:31:19.634594][info][437801][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[11/30 13:31:19.634661][info][437801][MacUsbPal.cpp:213] Create PollingDeviceWatcher!
+[11/30 13:31:19.634664][info][437801][DeviceManager.cpp:25] Current found device(s): (0)
+[11/30 13:31:19.634666][info][437801][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 13:31:20.639924][info][437801][DeviceManager.cpp:25] Current device(s) list: (0)
+[11/30 13:41:17.409389][info][470943][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[11/30 13:41:17.409484][info][470943][MacUsbPal.cpp:213] Create PollingDeviceWatcher!
+[11/30 13:41:17.409486][info][470943][DeviceManager.cpp:25] Current found device(s): (0)
+[11/30 13:41:17.409532][info][470943][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 13:41:18.425695][info][470943][DeviceManager.cpp:25] Current device(s) list: (0)
+[11/30 13:41:46.920623][info][472604][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[11/30 13:41:46.920895][info][472604][MacUsbPal.cpp:213] Create PollingDeviceWatcher!
+[11/30 13:41:46.920899][info][472604][DeviceManager.cpp:25] Current found device(s): (0)
+[11/30 13:41:46.920902][info][472604][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 13:41:47.926161][info][472604][DeviceManager.cpp:25] Current device(s) list: (0)
+[11/30 13:41:47.927264][warning][472604][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: VendorTCPClient.cpp(256)
+ - msg: VendorTCPClient: Connect to server failed! addr=192.168.1.10, port=8090, err_code=65
+ - type: INVALID_VALUE
+ - status: 100
+[11/30 13:41:47.928139][warning][472604][NetDeviceEnumerator.cpp:96] Execute failure! A libobsensor_exception has occurred!
+ - where: NetDeviceEnumerator.cpp(96):getDevicePid
+ - msg: VendorTCPClient: Connect to server failed! addr=192.168.1.10, port=8090, err_code=65
+ - type: N11libobsensor21recoverable_exceptionE
+ - status: 100
+[11/30 13:41:47.928152][warning][472604][NetDeviceEnumerator.cpp:96] Get device pid failed with VendorPropertyAccessor! address:192.168.1.10, port:8090
+[11/30 13:41:47.928282][warning][472604][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: VendorTCPClient.cpp(256)
+ - msg: VendorTCPClient: Connect to server failed! addr=192.168.1.10, port=8090, err_code=65
+ - type: INVALID_VALUE
+ - status: 100
+[11/30 13:41:47.928324][warning][472604][NetDeviceEnumerator.cpp:110] Execute failure! A libobsensor_exception has occurred!
+ - where: NetDeviceEnumerator.cpp(110):getDevicePid
+ - msg: VendorTCPClient: Connect to server failed! addr=192.168.1.10, port=8090, err_code=65
+ - type: N11libobsensor21recoverable_exceptionE
+ - status: 100
+[11/30 13:41:47.928331][warning][472604][NetDeviceEnumerator.cpp:110] Get device pid failed with LiDARPropertyAccessor! address:192.168.1.10, port:8090
+[11/30 13:41:47.928337][warning][472604][NetDeviceEnumerator.cpp:114] Use default pid(1641) for Net Device! address:192.168.1.10, port:8090
+[11/30 13:41:47.929824][warning][472604][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: VendorTCPClient.cpp(256)
+ - msg: VendorTCPClient: Connect to server failed! addr=192.168.1.10, port=8090, err_code=65
+ - type: INVALID_VALUE
+ - status: 100
+[11/30 13:41:47.930469][warning][472604][FemtoMegaDevice.cpp:894] Execute failure! A libobsensor_exception has occurred!
+ - where: FemtoMegaDevice.cpp(894):initProperties
+ - msg: VendorTCPClient: Connect to server failed! addr=192.168.1.10, port=8090, err_code=65
+ - type: N11libobsensor21recoverable_exceptionE
+ - status: 100
+[11/30 13:41:47.930479][error][472604][FemtoMegaDevice.cpp:894] Set device communication type to ethernet mode failed!
+[11/30 13:41:47.930606][warning][472604][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: VendorTCPClient.cpp(256)
+ - msg: VendorTCPClient: Connect to server failed! addr=192.168.1.10, port=8090, err_code=65
+ - type: INVALID_VALUE
+ - status: 100
+[11/30 13:41:47.930649][warning][472604][FemtoMegaDevice.cpp:911] Execute failure! A libobsensor_exception has occurred!
+ - where: FemtoMegaDevice.cpp(911):initProperties
+ - msg: VendorTCPClient: Connect to server failed! addr=192.168.1.10, port=8090, err_code=65
+ - type: N11libobsensor21recoverable_exceptionE
+ - status: 100
+[11/30 13:41:47.930655][error][472604][FemtoMegaDevice.cpp:911] Get device in recovery mode failed!
+[11/30 13:41:47.930957][warning][472604][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: VendorTCPClient.cpp(256)
+ - msg: VendorTCPClient: Connect to server failed! addr=192.168.1.10, port=8090, err_code=65
+ - type: INVALID_VALUE
+ - status: 100
+[11/30 13:41:47.931162][warning][472604][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: VendorTCPClient.cpp(256)
+ - msg: VendorTCPClient: Connect to server failed! addr=192.168.1.10, port=8090, err_code=65
+ - type: INVALID_VALUE
+ - status: 100
+[11/30 13:41:47.931196][warning][472604][DeviceBase.cpp:424] Execute failure! A libobsensor_exception has occurred!
+ - where: DeviceBase.cpp(424):getComponent
+ - msg: VendorTCPClient: Connect to server failed! addr=192.168.1.10, port=8090, err_code=65
+ - type: N11libobsensor21recoverable_exceptionE
+ - status: 100
+[11/30 13:41:59.205402][info][473335][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[11/30 13:41:59.205469][info][473335][MacUsbPal.cpp:213] Create PollingDeviceWatcher!
+[11/30 13:41:59.205473][info][473335][DeviceManager.cpp:25] Current found device(s): (0)
+[11/30 13:41:59.205475][info][473335][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 13:42:00.210682][info][473335][DeviceManager.cpp:25] Current device(s) list: (0)
+[11/30 13:42:00.210694][info][473335][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 13:57:07.974201][debug][526910][Context.cpp:30] Context creating, work_dir=/Users/kathi/Uni/Master_Semester_4/Applied_Surgineering
+[11/30 13:57:07.974602][debug][526910][Context.cpp:49] Config file version=1.1
+[11/30 13:57:07.974638][debug][526910][FrameBufferManager.cpp:23] Max global frame buffer size updated! size=2048.000MB
+[11/30 13:57:07.974647][info][526910][Context.cpp:68] Context created with config: default config!
+[11/30 13:57:07.974691][info][526910][Context.cpp:73] Work directory=/Users/kathi/Uni/Master_Semester_4/Applied_Surgineering, SDK version=v1.10.16-20241021-c0329e356
+[11/30 13:57:07.974710][debug][526910][DeviceManager.cpp:30] DeviceManager init ...
+[11/30 13:57:07.974714][info][526910][MacPal.cpp:31] createObPal: create MacPal!
+[11/30 13:57:07.978880][debug][526910][DeviceManager.cpp:34] Enable USB Device Enumerator ...
+[11/30 13:57:07.979958][debug][526910][EnumeratorLibusb.cpp:324] queryDevicesInfo done!
+[11/30 13:57:07.979987][info][526910][MacPal.cpp:125] Create PollingDeviceWatcher!
+[11/30 13:57:07.979999][debug][526910][UsbDeviceEnumerator.cpp:78] No matched usb device found!
+[11/30 13:57:07.980004][info][526910][DeviceManager.cpp:15] Current found device(s): (0)
+[11/30 13:57:07.980008][debug][526910][DeviceManager.cpp:52] DeviceManager construct done!
+[11/30 13:57:07.980033][info][526910][DeviceManager.cpp:304] Enable net device enumeration: true
+[11/30 13:57:07.980668][debug][526910][GVCPClient.cpp:223] bind 0.0.0.0:0
+[11/30 13:57:08.986081][debug][526910][NetDeviceEnumerator.cpp:49] No net source port found!
+[11/30 13:57:08.986136][debug][526910][NetDeviceEnumerator.cpp:33] No net device found!
+[11/30 13:57:08.986160][info][526910][DeviceManager.cpp:15] Current device(s) list: (0)
+[11/30 13:57:08.986822][debug][526910][Context.cpp:81] Context destroying ...
+[11/30 13:57:08.986830][debug][526910][DeviceManager.cpp:56] DeviceManager destroy ...
+[11/30 13:57:08.986841][debug][526910][DeviceManager.cpp:64] DeviceManager Destructors done
+[11/30 13:57:09.991432][info][526910][Context.cpp:84] Context destroyed
+[11/30 13:57:09.991512][debug][526932][GVCPClient.cpp:223] bind 192.168.1.100:0 [**2 logs in 2010ms, last: 13:57:07.980788**]
+[11/30 13:58:12.076707][debug][530221][Context.cpp:30] Context creating, work_dir=/Users/kathi/Uni/Master_Semester_4/Applied_Surgineering
+[11/30 13:58:12.076751][debug][530221][Context.cpp:49] Config file version=1.1
+[11/30 13:58:12.076765][debug][530221][FrameBufferManager.cpp:23] Max global frame buffer size updated! size=2048.000MB
+[11/30 13:58:12.076772][info][530221][Context.cpp:68] Context created with config: default config!
+[11/30 13:58:12.076810][info][530221][Context.cpp:73] Work directory=/Users/kathi/Uni/Master_Semester_4/Applied_Surgineering, SDK version=v1.10.16-20241021-c0329e356
+[11/30 13:58:12.076823][debug][530221][DeviceManager.cpp:30] DeviceManager init ...
+[11/30 13:58:12.076829][info][530221][MacPal.cpp:31] createObPal: create MacPal!
+[11/30 13:58:12.079157][debug][530221][DeviceManager.cpp:34] Enable USB Device Enumerator ...
+[11/30 13:58:12.079183][debug][530221][EnumeratorLibusb.cpp:324] queryDevicesInfo done!
+[11/30 13:58:12.079199][info][530221][MacPal.cpp:125] Create PollingDeviceWatcher!
+[11/30 13:58:12.079212][debug][530221][UsbDeviceEnumerator.cpp:78] No matched usb device found!
+[11/30 13:58:12.079220][info][530221][DeviceManager.cpp:15] Current found device(s): (0)
+[11/30 13:58:12.079226][debug][530221][DeviceManager.cpp:52] DeviceManager construct done!
+[11/30 13:58:12.079239][debug][530221][DeviceManager.cpp:69] DeviceManager createNetDevice...
+[11/30 13:58:12.184452][debug][530221][VendorTCPClient.cpp:131] TCP client socket created!, addr=192.168.1.10, port=8090, socket=6
+[11/30 13:58:12.184540][debug][530221][VendorCommand.cpp:205] VendorCommand constructor 129714ce8
+[11/30 13:58:12.184556][info][530221][VendorTCPClient.cpp:146] TCP client socket reconnecting...
+[11/30 13:58:12.184606][debug][530221][VendorTCPClient.cpp:141] TCP client socket closed! socket=6
+[11/30 13:58:12.289876][debug][530221][VendorTCPClient.cpp:131] TCP client socket created!, addr=192.168.1.10, port=8090, socket=6
+[11/30 13:58:12.289997][warning][530221][ObException.hpp:40] VendorTCPClient write data failed! socket=6, err_code=57
+[11/30 13:58:12.290136][warning][530221][VendorNetDataPort.cpp:17] Execute failure! A libobsensor_exception has occurred!
+	 - where:17#sendData
+	 - msg:VendorTCPClient write data failed! socket=6, err_code=57
+	 - type:N11libobsensor12io_exceptionE
+[11/30 13:58:12.290182][error][530221][HostProtocol.cpp:475] get property value failed! propertyId: 111, rc:{statusCode: 2, respErrorCode: 65535, msg: send control transfer failed!}
+[11/30 13:58:12.290194][warning][530221][ObException.hpp:40] Request failed, statusCode: 2, msg: send control transfer failed!
+[11/30 13:58:12.290226][warning][530221][Ethernet.cpp:136] Execute failure! A libobsensor_exception has occurred!
+	 - where:136#queryNetVendorPort
+	 - msg:Request failed, statusCode: 2, msg: send control transfer failed!
+	 - type:N11libobsensor12io_exceptionE
+[11/30 13:58:12.290240][debug][530221][VendorCommand.cpp:213] destructor 129714ce8
+[11/30 13:58:12.290246][debug][530221][VendorCommand.cpp:467] disableHeartBeat heartBeatHelper_: 0
+[11/30 13:58:12.290251][debug][530221][HostProtocol.cpp:139] ~HostProtocol()
+[11/30 13:58:12.290262][debug][530233][HostProtocol.cpp:167] emitTranDataFutureSignalThread_ finish
+[11/30 13:58:12.290337][debug][530221][VendorTCPClient.cpp:141] TCP client socket closed! socket=6
+[11/30 13:58:12.290372][debug][530221][IFemtoMegaDevice.cpp:20] IFemtoMegaDevice()
+[11/30 13:58:12.290377][debug][530221][FemtoMegaNetDevice.cpp:44] FemtoMegaNetDevice init ...
+[11/30 13:58:12.290440][debug][530221][FemtoMegaNetDevice.cpp:315] init sensor map start!
+[11/30 13:58:12.290447][debug][530221][FemtoMegaNetDevice.cpp:330] init sensor map done!
+[11/30 13:58:12.391586][debug][530221][VendorTCPClient.cpp:131] TCP client socket created!, addr=192.168.1.10, port=8090, socket=6
+[11/30 13:58:12.391835][debug][530221][VendorCommand.cpp:205] VendorCommand constructor 119604098
+[11/30 13:58:12.392106][debug][530221][HostProtocol.cpp:433] Set property value, propertyId=97, value={intValue: 1, floatValue: 1.4013e-45}
+[11/30 13:58:12.392122][info][530221][VendorTCPClient.cpp:146] TCP client socket reconnecting...
+[11/30 13:58:12.392178][debug][530221][VendorTCPClient.cpp:141] TCP client socket closed! socket=6
+[11/30 13:58:12.497386][debug][530221][VendorTCPClient.cpp:131] TCP client socket created!, addr=192.168.1.10, port=8090, socket=6
+[11/30 13:58:12.497444][warning][530221][ObException.hpp:40] VendorTCPClient write data failed! socket=6, err_code=57
+[11/30 13:58:12.497487][warning][530221][VendorNetDataPort.cpp:17] Execute failure! A libobsensor_exception has occurred!
+	 - where:17#sendData
+	 - msg:VendorTCPClient write data failed! socket=6, err_code=57
+	 - type:N11libobsensor12io_exceptionE
+[11/30 13:58:12.497501][error][530221][HostProtocol.cpp:436] Set property value failed! propertyId:97, rc:{statusCode: 2, respErrorCode: 65535, msg: send control transfer failed!}
+[11/30 13:58:12.497507][warning][530221][ObException.hpp:40] Request failed, statusCode: 2, msg: send control transfer failed!
+[11/30 13:58:12.497582][warning][530221][FemtoMegaNetDevice.cpp:238] Execute failure! A libobsensor_exception has occurred!
+	 - where:238#createCommand
+	 - msg:Request failed, statusCode: 2, msg: send control transfer failed!
+	 - type:N11libobsensor12io_exceptionE
+[11/30 13:58:12.497607][debug][530221][VendorCommand.cpp:213] destructor 119604098
+[11/30 13:58:12.497612][debug][530221][VendorCommand.cpp:467] disableHeartBeat heartBeatHelper_: 0
+[11/30 13:58:12.497616][debug][530221][HostProtocol.cpp:139] ~HostProtocol()
+[11/30 13:58:12.497629][debug][530236][HostProtocol.cpp:167] emitTranDataFutureSignalThread_ finish
+[11/30 13:58:12.497709][debug][530221][VendorTCPClient.cpp:141] TCP client socket closed! socket=6
+[11/30 13:58:12.497762][debug][530221][IFemtoMegaDevice.cpp:24] ~IFemtoMegaDevice() start!
+[11/30 13:58:12.497766][debug][530221][IFemtoMegaDevice.cpp:29] ~IFemtoMegaDevice() done!
+[11/30 13:58:12.498502][debug][530221][Context.cpp:81] Context destroying ...
+[11/30 13:58:12.498509][debug][530221][DeviceManager.cpp:56] DeviceManager destroy ...
+[11/30 13:58:12.498513][debug][530221][DeviceManager.cpp:64] DeviceManager Destructors done
+[11/30 13:58:12.498870][info][530221][Context.cpp:84] Context destroyed
+[11/30 14:20:15.763810][info][600406][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[11/30 14:20:15.763926][info][600406][MacUsbPal.cpp:213] Create PollingDeviceWatcher!
+[11/30 14:20:15.763929][info][600406][DeviceManager.cpp:25] Current found device(s): (0)
+[11/30 14:20:15.763972][info][600406][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 14:20:16.777561][info][600406][DeviceManager.cpp:25] Current device(s) list: (0)
+[11/30 14:20:16.777575][info][600406][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 14:22:42.416430][info][608479][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[11/30 14:22:42.416489][info][608479][MacUsbPal.cpp:213] Create PollingDeviceWatcher!
+[11/30 14:22:42.416492][info][608479][DeviceManager.cpp:25] Current found device(s): (0)
+[11/30 14:22:42.416495][info][608479][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 14:22:43.445237][info][608479][DeviceManager.cpp:25] Current device(s) list: (0)
+[11/30 14:22:43.445248][info][608479][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 14:24:35.349993][info][614905][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[11/30 14:24:35.350063][info][614905][MacUsbPal.cpp:213] Create PollingDeviceWatcher!
+[11/30 14:24:35.350066][info][614905][DeviceManager.cpp:25] Current found device(s): (0)
+[11/30 14:24:35.350070][info][614905][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 14:24:36.357425][info][614905][DeviceManager.cpp:25] Current device(s) list: (0)
+[11/30 14:24:36.357451][info][614905][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 14:34:41.881560][info][645611][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[11/30 14:34:41.881661][info][645611][MacUsbPal.cpp:213] Create PollingDeviceWatcher!
+[11/30 14:34:41.881664][info][645611][DeviceManager.cpp:25] Current found device(s): (0)
+[11/30 14:34:41.881697][info][645611][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 14:34:42.889861][info][645611][DeviceManager.cpp:25] Current device(s) list: (0)
+[11/30 14:34:42.889872][info][645611][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 14:34:59.770774][info][646692][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[11/30 14:34:59.770842][info][646692][MacUsbPal.cpp:213] Create PollingDeviceWatcher!
+[11/30 14:34:59.770845][info][646692][DeviceManager.cpp:25] Current found device(s): (0)
+[11/30 14:34:59.770848][info][646692][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 14:35:00.790404][info][646692][DeviceManager.cpp:25] Current device(s) list: (0)
+[11/30 14:35:00.790437][info][646692][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 14:54:38.476211][info][706302][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[11/30 14:54:38.476344][info][706302][MacUsbPal.cpp:213] Create PollingDeviceWatcher!
+[11/30 14:54:38.476346][info][706302][DeviceManager.cpp:25] Current found device(s): (0)
+[11/30 14:54:38.476538][info][706302][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 14:54:39.489871][info][706302][DeviceManager.cpp:25] Current device(s) list: (1)
+[11/30 14:54:39.489890][info][706302][DeviceManager.cpp:30] 	- Name: Gemini 338Le, PID: 0x081b, SN/ID: CHL8A64000RD, Connection: Ethernet, MAC:54:14:FD:26:D0:20, ip:192.168.1.10
+[11/30 14:54:39.489893][info][706302][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 14:54:44.502167][info][706302][DeviceBase.cpp:833] key: AppSlot,value:2
+[11/30 14:54:44.502190][info][706302][DeviceBase.cpp:833] key: HwType,value:L2
+[11/30 14:54:44.502191][info][706302][DeviceBase.cpp:833] key: HwVer,value:V1.1
+[11/30 14:54:44.502192][info][706302][DeviceBase.cpp:833] key: IspFwVer,value:20260620
+[11/30 14:54:44.502193][info][706302][DeviceBase.cpp:833] key: IspNeedVer,value:20250930
+[11/30 14:54:44.502194][info][706302][DeviceBase.cpp:833] key: PresetVer,value:0.0.2
+[11/30 14:54:45.225967][warning][706302][PropertyConfigHandler.hpp:53] Unsupported property '141', skipping getting, return nullvalue
+[11/30 14:54:45.228302][warning][706302][ObRTPUDPClient.cpp:53] SO_RCVBUF configuration failed. Current buffer size=8388608 bytes, RTP streaming requires at least 134217728 bytes(128MB) receive buffer. Please increase the system UDP receive buffer limit.
+[11/30 14:54:45.246370][warning][706302][PropertyConfigHandler.hpp:95] Exporting property '190' while stream is not active; the value may differ from what will be applied after streaming starts
+[11/30 14:54:45.250081][warning][706302][PresetHandler.cpp:337] Exporting ROI property '1061' while stream is not active; the value may differ from what will be applied after streaming starts
+[11/30 14:54:45.251421][warning][706302][PresetHandler.cpp:710] Exporting disparity search properties while stream is not active; the values may differ from what will be applied after streaming starts
+[11/30 14:54:45.253852][warning][706302][ObRTPUDPClient.cpp:53] SO_RCVBUF configuration failed. Current buffer size=8388608 bytes, RTP streaming requires at least 134217728 bytes(128MB) receive buffer. Please increase the system UDP receive buffer limit.
+[11/30 14:54:45.289994][warning][706302][PropertyConfigHandler.hpp:95] Exporting property '189' while stream is not active; the value may differ from what will be applied after streaming starts
+[11/30 14:54:45.295575][warning][706302][PresetHandler.cpp:337] Exporting ROI property '1060' while stream is not active; the value may differ from what will be applied after streaming starts
+[11/30 14:54:45.296760][info][706302][DeviceManager.cpp:200] Device created successfully! Name: Gemini 338Le, PID: 0x081b, SN/ID: CHL8A64000RD FW: 1.8.17
+[11/30 14:54:45.299897][info][706302][SensorBase.cpp:61] [CHL8A64000RD] SensorBase is destroyed
+[11/30 14:54:45.299918][info][706302][SensorBase.cpp:61] [CHL8A64000RD] SensorBase is destroyed
+[11/30 14:56:21.130158][info][711362][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[11/30 14:56:21.130271][info][711362][MacUsbPal.cpp:213] Create PollingDeviceWatcher!
+[11/30 14:56:21.130274][info][711362][DeviceManager.cpp:25] Current found device(s): (0)
+[11/30 14:56:21.130314][info][711362][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 14:56:22.159594][info][711362][DeviceManager.cpp:25] Current device(s) list: (1)
+[11/30 14:56:22.159623][info][711362][DeviceManager.cpp:30] 	- Name: Gemini 338Le, PID: 0x081b, SN/ID: CHL8A64000RD, Connection: Ethernet, MAC:54:14:FD:26:D0:20, ip:192.168.1.10
+[11/30 14:56:22.159628][info][711362][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 14:56:22.167252][info][711362][DeviceBase.cpp:833] key: AppSlot,value:2
+[11/30 14:56:22.167259][info][711362][DeviceBase.cpp:833] key: HwType,value:L2
+[11/30 14:56:22.167260][info][711362][DeviceBase.cpp:833] key: HwVer,value:V1.1
+[11/30 14:56:22.167261][info][711362][DeviceBase.cpp:833] key: IspFwVer,value:20260620
+[11/30 14:56:22.167263][info][711362][DeviceBase.cpp:833] key: IspNeedVer,value:20250930
+[11/30 14:56:22.167264][info][711362][DeviceBase.cpp:833] key: PresetVer,value:0.0.2
+[11/30 14:56:22.353771][warning][711362][PropertyConfigHandler.hpp:53] Unsupported property '141', skipping getting, return nullvalue
+[11/30 14:56:22.355337][warning][711362][ObRTPUDPClient.cpp:53] SO_RCVBUF configuration failed. Current buffer size=8388608 bytes, RTP streaming requires at least 134217728 bytes(128MB) receive buffer. Please increase the system UDP receive buffer limit.
+[11/30 14:56:22.366615][warning][711362][PropertyConfigHandler.hpp:95] Exporting property '190' while stream is not active; the value may differ from what will be applied after streaming starts
+[11/30 14:56:22.369851][warning][711362][PresetHandler.cpp:337] Exporting ROI property '1061' while stream is not active; the value may differ from what will be applied after streaming starts
+[11/30 14:56:22.371169][warning][711362][PresetHandler.cpp:710] Exporting disparity search properties while stream is not active; the values may differ from what will be applied after streaming starts
+[11/30 14:56:22.373221][warning][711362][ObRTPUDPClient.cpp:53] SO_RCVBUF configuration failed. Current buffer size=8388608 bytes, RTP streaming requires at least 134217728 bytes(128MB) receive buffer. Please increase the system UDP receive buffer limit.
+[11/30 14:56:22.403423][warning][711362][PropertyConfigHandler.hpp:95] Exporting property '189' while stream is not active; the value may differ from what will be applied after streaming starts
+[11/30 14:56:22.408791][warning][711362][PresetHandler.cpp:337] Exporting ROI property '1060' while stream is not active; the value may differ from what will be applied after streaming starts
+[11/30 14:56:22.409625][info][711362][DeviceManager.cpp:200] Device created successfully! Name: Gemini 338Le, PID: 0x081b, SN/ID: CHL8A64000RD FW: 1.8.17
+[11/30 14:56:22.409761][info][711362][Pipeline.cpp:54] [CHL8A64000RD] Pipeline created with device: {name: Gemini 338Le, sn: CHL8A64000RD}, @0xB33915018
+[11/30 14:56:22.410060][info][711362][Pipeline.cpp:228] [CHL8A64000RD] Check and set config done!
+[11/30 14:56:22.410388][info][711362][Pipeline.cpp:266] [CHL8A64000RD] Try to start streams!
+[11/30 14:56:22.410690][info][711362][VideoSensor.cpp:62] [CHL8A64000RD] Try to start stream: {type: Color, format: MJPG, width: 640, height: 400, fps: 15}
+[11/30 14:56:22.410696][info][711362][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STOPPED to STARTING@Color
+[11/30 14:56:22.410699][info][711362][VideoSensor.cpp:131] [CHL8A64000RD] Start backend stream: {type: Color, format: MJPG, width: 640, height: 400, fps: 15}
+[11/30 14:56:22.412769][info][711362][VideoSensor.cpp:62] [CHL8A64000RD] Try to start stream: {type: Depth, format: Y16, width: 640, height: 400, fps: 15}
+[11/30 14:56:22.412777][info][711362][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STOPPED to STARTING@Depth
+[11/30 14:56:22.412783][info][711362][VideoSensor.cpp:131] [CHL8A64000RD] Start backend stream: {type: Depth, format: Y16, width: 640, height: 400, fps: 15}
+[11/30 14:56:22.427498][info][711362][Pipeline.cpp:293] [CHL8A64000RD] Start streams done!
+[11/30 14:56:22.427502][info][711362][Pipeline.cpp:250] [CHL8A64000RD] Pipeline start done!
+[11/30 14:56:22.515804][warning][711599][ObRTPUDPClient.cpp:151] Receive rtp packet timed out!
+[11/30 14:56:22.515900][warning][711596][ObRTPUDPClient.cpp:151] Receive rtp packet timed out!
+[11/30 14:56:22.532583][warning][711362][Pipeline.cpp:335] [CHL8A64000RD] Wait for frame timeout, you can try to increase the wait time! current timeout=100
+[11/30 14:56:22.602570][info][711598][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STARTING to STREAMING@Depth
+[11/30 14:56:23.176751][info][711595][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STARTING to STREAMING@Color
+[11/30 14:56:25.622643][warning][711602][ObRTPUDPClient.cpp:151] Receive rtp packet timed out! [**6 logs in 3106ms, last: 14:56:23.137824**]
+[11/30 14:56:25.641281][warning][711603][Pipeline.cpp:335] [CHL8A64000RD] Wait for frame timeout, you can try to increase the wait time! current timeout=100 [**5 logs in 3108ms, last: 14:56:23.046119**]
+[11/30 14:56:27.607514][info][711598][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=15.184814fps
+[11/30 14:56:27.607573][info][711601][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=15.187849fps
+[11/30 14:56:28.181300][info][711595][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=15.187849fps
+[11/30 14:56:28.181327][info][711628][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=15.184814fps
+[11/30 14:56:32.612653][info][711598][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 14:56:32.612710][info][711601][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 14:56:33.186446][info][711595][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.982021fps
+[11/30 14:56:33.186479][info][711628][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 14:56:37.617788][info][711598][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 14:56:37.617830][info][711601][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 14:56:38.191567][info][711595][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 14:56:38.191589][info][711628][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 14:56:42.623620][info][711598][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.982021fps
+[11/30 14:56:42.623665][info][711601][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.982021fps
+[11/30 14:56:43.196716][info][711595][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 14:56:43.196746][info][711628][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 14:56:47.628834][info][711598][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 14:56:47.628888][info][711601][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 14:56:48.201885][info][711595][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 14:56:48.201908][info][711628][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 14:56:52.633271][info][711598][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 14:56:52.633323][info][711601][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 14:56:53.207007][info][711595][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 14:56:53.207031][info][711628][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 14:56:57.638369][info][711598][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 14:56:57.638411][info][711601][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 14:56:58.212229][info][711595][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.982021fps
+[11/30 14:56:58.212272][info][711628][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.982021fps
+[11/30 14:57:02.644209][info][711598][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.982021fps
+[11/30 14:57:02.644266][info][711601][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.982021fps
+[11/30 14:57:03.217303][info][711595][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 14:57:03.217328][info][711628][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 14:57:07.648679][info][711598][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.988009fps
+[11/30 14:57:07.648756][info][711601][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.988009fps
+[11/30 14:57:08.222449][info][711595][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 14:57:08.222506][info][711628][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 14:57:12.653824][info][711598][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 14:57:12.653879][info][711601][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 14:57:13.227610][info][711595][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 14:57:13.227641][info][711628][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 14:57:17.658973][info][711598][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 14:57:17.659024][info][711601][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 14:57:18.232736][info][711595][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 14:57:18.232762][info][711628][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 14:57:22.664139][info][711598][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.982021fps
+[11/30 14:57:22.664189][info][711601][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.982021fps
+[11/30 14:57:23.237896][info][711595][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 14:57:23.237923][info][711628][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 14:57:25.149937][info][711362][Pipeline.cpp:367] [CHL8A64000RD] Try to stop pipeline!
+[11/30 14:57:25.149974][info][711362][Pipeline.cpp:343] [CHL8A64000RD] Try to stop streams!
+[11/30 14:57:25.150262][info][711362][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STREAMING to STOPPING@Depth
+[11/30 14:57:25.150405][info][711362][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STOPPING to STOPPED@Depth
+[11/30 14:57:25.150455][info][711362][Pipeline.cpp:357] [CHL8A64000RD] Sensor stream stopped, sensorType=Depth
+[11/30 14:57:25.150737][info][711362][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STREAMING to STOPPING@Color
+[11/30 14:57:25.150928][info][711362][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STOPPING to STOPPED@Color
+[11/30 14:57:25.150965][info][711362][Pipeline.cpp:357] [CHL8A64000RD] Sensor stream stopped, sensorType=Color
+[11/30 14:57:25.150966][info][711362][Pipeline.cpp:363] [CHL8A64000RD] Stop streams done!
+[11/30 14:57:25.151252][info][711362][Pipeline.cpp:393] [CHL8A64000RD] Stop pipeline done!
+[11/30 14:57:25.161219][info][711362][Pipeline.cpp:65] [CHL8A64000RD] Pipeline destroyed! @0xB33915018
+[11/30 14:57:25.161922][info][711362][SensorBase.cpp:61] [CHL8A64000RD] SensorBase is destroyed
+[11/30 14:57:25.161938][info][711362][SensorBase.cpp:61] [CHL8A64000RD] SensorBase is destroyed
+[11/30 15:00:29.900911][info][724636][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[11/30 15:00:29.901027][info][724636][MacUsbPal.cpp:213] Create PollingDeviceWatcher!
+[11/30 15:00:29.901030][info][724636][DeviceManager.cpp:25] Current found device(s): (0)
+[11/30 15:00:29.901213][info][724636][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 15:00:30.907726][info][724636][DeviceManager.cpp:25] Current device(s) list: (1)
+[11/30 15:00:30.907741][info][724636][DeviceManager.cpp:30] 	- Name: Gemini 338Le, PID: 0x081b, SN/ID: CHL8A64000RD, Connection: Ethernet, MAC:54:14:FD:26:D0:20, ip:192.168.1.10
+[11/30 15:00:30.907742][info][724636][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 15:00:30.911383][info][724636][DeviceBase.cpp:833] key: AppSlot,value:2
+[11/30 15:00:30.911393][info][724636][DeviceBase.cpp:833] key: HwType,value:L2
+[11/30 15:00:30.911394][info][724636][DeviceBase.cpp:833] key: HwVer,value:V1.1
+[11/30 15:00:30.911394][info][724636][DeviceBase.cpp:833] key: IspFwVer,value:20260620
+[11/30 15:00:30.911395][info][724636][DeviceBase.cpp:833] key: IspNeedVer,value:20250930
+[11/30 15:00:30.911395][info][724636][DeviceBase.cpp:833] key: PresetVer,value:0.0.2
+[11/30 15:00:31.090889][warning][724636][PropertyConfigHandler.hpp:53] Unsupported property '141', skipping getting, return nullvalue
+[11/30 15:00:31.092704][warning][724636][ObRTPUDPClient.cpp:53] SO_RCVBUF configuration failed. Current buffer size=8388608 bytes, RTP streaming requires at least 134217728 bytes(128MB) receive buffer. Please increase the system UDP receive buffer limit.
+[11/30 15:00:31.105779][warning][724636][PropertyConfigHandler.hpp:95] Exporting property '190' while stream is not active; the value may differ from what will be applied after streaming starts
+[11/30 15:00:31.108856][warning][724636][PresetHandler.cpp:337] Exporting ROI property '1061' while stream is not active; the value may differ from what will be applied after streaming starts
+[11/30 15:00:31.110111][warning][724636][PresetHandler.cpp:710] Exporting disparity search properties while stream is not active; the values may differ from what will be applied after streaming starts
+[11/30 15:00:31.112297][warning][724636][ObRTPUDPClient.cpp:53] SO_RCVBUF configuration failed. Current buffer size=8388608 bytes, RTP streaming requires at least 134217728 bytes(128MB) receive buffer. Please increase the system UDP receive buffer limit.
+[11/30 15:00:31.146617][warning][724636][PropertyConfigHandler.hpp:95] Exporting property '189' while stream is not active; the value may differ from what will be applied after streaming starts
+[11/30 15:00:31.151253][warning][724636][PresetHandler.cpp:337] Exporting ROI property '1060' while stream is not active; the value may differ from what will be applied after streaming starts
+[11/30 15:00:31.152276][info][724636][DeviceManager.cpp:200] Device created successfully! Name: Gemini 338Le, PID: 0x081b, SN/ID: CHL8A64000RD FW: 1.8.17
+[11/30 15:00:31.152781][info][724636][Pipeline.cpp:54] [CHL8A64000RD] Pipeline created with device: {name: Gemini 338Le, sn: CHL8A64000RD}, @0x716186518
+[11/30 15:00:31.152875][info][724636][Pipeline.cpp:228] [CHL8A64000RD] Check and set config done!
+[11/30 15:00:31.153111][info][724636][Pipeline.cpp:266] [CHL8A64000RD] Try to start streams!
+[11/30 15:00:31.153494][info][724636][VideoSensor.cpp:62] [CHL8A64000RD] Try to start stream: {type: Color, format: MJPG, width: 640, height: 400, fps: 15}
+[11/30 15:00:31.153499][info][724636][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STOPPED to STARTING@Color
+[11/30 15:00:31.153507][info][724636][VideoSensor.cpp:131] [CHL8A64000RD] Start backend stream: {type: Color, format: MJPG, width: 640, height: 400, fps: 15}
+[11/30 15:00:31.154237][info][724636][VideoSensor.cpp:62] [CHL8A64000RD] Try to start stream: {type: Depth, format: Y16, width: 640, height: 400, fps: 15}
+[11/30 15:00:31.154240][info][724636][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STOPPED to STARTING@Depth
+[11/30 15:00:31.154243][info][724636][VideoSensor.cpp:131] [CHL8A64000RD] Start backend stream: {type: Depth, format: Y16, width: 640, height: 400, fps: 15}
+[11/30 15:00:31.154652][info][724636][Pipeline.cpp:293] [CHL8A64000RD] Start streams done!
+[11/30 15:00:31.154652][info][724636][Pipeline.cpp:250] [CHL8A64000RD] Pipeline start done!
+[11/30 15:00:31.258598][warning][724782][ObRTPUDPClient.cpp:151] Receive rtp packet timed out!
+[11/30 15:00:31.258649][warning][724785][ObRTPUDPClient.cpp:151] Receive rtp packet timed out!
+[11/30 15:00:31.345751][info][724784][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STARTING to STREAMING@Depth
+[11/30 15:00:31.426133][warning][724636][Pipeline.cpp:335] [CHL8A64000RD] Wait for frame timeout, you can try to increase the wait time! current timeout=100
+[11/30 15:00:31.879689][warning][724636][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:00:31.919588][info][724781][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STARTING to STREAMING@Color
+[11/30 15:00:31.919702][warning][724636][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:00:31.931307][warning][724636][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:00:31.942429][warning][724636][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:00:31.953536][warning][724636][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:00:31.963745][warning][724636][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:00:31.973863][warning][724636][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:00:31.984944][warning][724636][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:00:31.995320][warning][724636][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:00:34.367882][warning][724845][ObRTPUDPClient.cpp:151] Receive rtp packet timed out! [**6 logs in 3109ms, last: 15:00:31.874757**]
+[11/30 15:00:34.544186][warning][724858][Pipeline.cpp:335] [CHL8A64000RD] Wait for frame timeout, you can try to increase the wait time! current timeout=100 [**3 logs in 3118ms, last: 15:00:31.766160**]
+[11/30 15:00:36.350906][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=15.184814fps
+[11/30 15:00:36.350962][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=15.187849fps
+[11/30 15:00:36.924571][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=15.184814fps
+[11/30 15:00:36.924596][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=15.184814fps
+[11/30 15:00:41.355943][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:00:41.355991][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:00:41.929719][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:00:41.929749][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:00:46.361086][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.982021fps
+[11/30 15:00:46.361126][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.982021fps
+[11/30 15:00:46.934845][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:00:46.934869][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:00:51.366211][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:00:51.366254][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:00:51.939989][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.982021fps
+[11/30 15:00:51.940015][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.982021fps
+[11/30 15:00:56.371384][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:00:56.371442][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:00:56.945153][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:00:56.945177][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:01:01.376525][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:01:01.376582][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:01:01.950268][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:01:01.950302][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:01:06.381670][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:01:06.381725][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:01:06.955459][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:01:06.955491][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:01:11.386819][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:01:11.386882][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.982021fps
+[11/30 15:01:11.960562][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:01:11.960583][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:01:16.391978][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.982021fps
+[11/30 15:01:16.392076][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:01:16.965713][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:01:16.965760][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:01:21.397112][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:01:21.397155][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:01:21.970884][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.982021fps
+[11/30 15:01:21.970909][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.982021fps
+[11/30 15:01:26.402265][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:01:26.402317][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:01:26.976031][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:01:26.976054][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:01:31.407399][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:01:31.407444][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:01:31.981169][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:01:31.981197][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:01:36.412561][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:01:36.412608][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:01:36.986330][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:01:36.986355][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:01:41.417720][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.982021fps
+[11/30 15:01:41.417766][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.982021fps
+[11/30 15:01:41.991441][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:01:41.991469][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:01:46.422840][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:01:46.422886][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:01:46.996621][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:01:46.996642][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:01:51.427992][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:01:51.428035][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:01:52.001762][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.982021fps
+[11/30 15:01:52.001786][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.982021fps
+[11/30 15:01:56.433127][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:01:56.433176][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:01:57.006902][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:01:57.006928][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:02:01.438281][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:02:01.438338][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:02:02.012073][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:02:02.012105][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:02:06.443440][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:02:06.443482][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:02:07.017210][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:02:07.017233][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:02:11.448573][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.982021fps
+[11/30 15:02:11.448624][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.982021fps
+[11/30 15:02:12.022343][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:02:12.022378][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:02:16.453745][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:02:16.453799][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:02:17.027477][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:02:17.027502][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:02:21.458884][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:02:21.458935][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:02:22.032651][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.982021fps
+[11/30 15:02:22.032683][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.982021fps
+[11/30 15:02:26.464029][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:02:26.464077][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:02:27.037798][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:02:27.037819][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:02:31.469177][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:02:31.469240][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:02:32.042940][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:02:32.042972][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:02:36.474320][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:02:36.474376][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:02:37.048088][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:02:37.048120][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:02:41.479484][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.982021fps
+[11/30 15:02:41.479539][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.982021fps
+[11/30 15:02:42.053249][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:02:42.053280][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:02:46.484621][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:02:46.484678][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:02:47.058389][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.982021fps
+[11/30 15:02:47.058416][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.982021fps
+[11/30 15:02:51.489748][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:02:51.489792][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:02:52.063527][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:02:52.063554][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:02:56.494900][info][724784][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:02:56.494943][info][724844][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:02:57.068690][info][724781][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:02:57.068723][info][724864][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:02:59.231130][info][724636][Pipeline.cpp:367] [CHL8A64000RD] Try to stop pipeline!
+[11/30 15:02:59.231138][info][724636][Pipeline.cpp:343] [CHL8A64000RD] Try to stop streams!
+[11/30 15:02:59.231370][info][724636][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STREAMING to STOPPING@Depth
+[11/30 15:02:59.248069][info][724636][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STOPPING to STOPPED@Depth
+[11/30 15:02:59.248117][info][724636][Pipeline.cpp:357] [CHL8A64000RD] Sensor stream stopped, sensorType=Depth
+[11/30 15:02:59.248455][info][724636][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STREAMING to STOPPING@Color
+[11/30 15:02:59.248633][info][724636][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STOPPING to STOPPED@Color
+[11/30 15:02:59.248672][info][724636][Pipeline.cpp:357] [CHL8A64000RD] Sensor stream stopped, sensorType=Color
+[11/30 15:02:59.248673][info][724636][Pipeline.cpp:363] [CHL8A64000RD] Stop streams done!
+[11/30 15:02:59.248972][info][724636][Pipeline.cpp:393] [CHL8A64000RD] Stop pipeline done!
+[11/30 15:02:59.251604][info][724636][Pipeline.cpp:65] [CHL8A64000RD] Pipeline destroyed! @0x716186518
+[11/30 15:02:59.252068][info][724636][SensorBase.cpp:61] [CHL8A64000RD] SensorBase is destroyed
+[11/30 15:02:59.252089][info][724636][SensorBase.cpp:61] [CHL8A64000RD] SensorBase is destroyed
+[11/30 15:03:31.759056][info][733672][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[11/30 15:03:31.759118][info][733672][MacUsbPal.cpp:213] Create PollingDeviceWatcher!
+[11/30 15:03:31.759121][info][733672][DeviceManager.cpp:25] Current found device(s): (0)
+[11/30 15:03:31.759124][info][733672][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 15:03:32.769679][info][733672][DeviceManager.cpp:25] Current device(s) list: (1)
+[11/30 15:03:32.769695][info][733672][DeviceManager.cpp:30] 	- Name: Gemini 338Le, PID: 0x081b, SN/ID: CHL8A64000RD, Connection: Ethernet, MAC:54:14:FD:26:D0:20, ip:192.168.1.10
+[11/30 15:03:32.769698][info][733672][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 15:03:32.773168][info][733672][DeviceBase.cpp:833] key: AppSlot,value:2
+[11/30 15:03:32.773170][info][733672][DeviceBase.cpp:833] key: HwType,value:L2
+[11/30 15:03:32.773170][info][733672][DeviceBase.cpp:833] key: HwVer,value:V1.1
+[11/30 15:03:32.773171][info][733672][DeviceBase.cpp:833] key: IspFwVer,value:20260620
+[11/30 15:03:32.773172][info][733672][DeviceBase.cpp:833] key: IspNeedVer,value:20250930
+[11/30 15:03:32.773173][info][733672][DeviceBase.cpp:833] key: PresetVer,value:0.0.2
+[11/30 15:03:32.947264][warning][733672][PropertyConfigHandler.hpp:53] Unsupported property '141', skipping getting, return nullvalue
+[11/30 15:03:32.948733][warning][733672][ObRTPUDPClient.cpp:53] SO_RCVBUF configuration failed. Current buffer size=8388608 bytes, RTP streaming requires at least 134217728 bytes(128MB) receive buffer. Please increase the system UDP receive buffer limit.
+[11/30 15:03:32.958068][warning][733672][PropertyConfigHandler.hpp:95] Exporting property '190' while stream is not active; the value may differ from what will be applied after streaming starts
+[11/30 15:03:32.960814][warning][733672][PresetHandler.cpp:337] Exporting ROI property '1061' while stream is not active; the value may differ from what will be applied after streaming starts
+[11/30 15:03:32.961757][warning][733672][PresetHandler.cpp:710] Exporting disparity search properties while stream is not active; the values may differ from what will be applied after streaming starts
+[11/30 15:03:32.963634][warning][733672][ObRTPUDPClient.cpp:53] SO_RCVBUF configuration failed. Current buffer size=8388608 bytes, RTP streaming requires at least 134217728 bytes(128MB) receive buffer. Please increase the system UDP receive buffer limit.
+[11/30 15:03:32.989816][warning][733672][PropertyConfigHandler.hpp:95] Exporting property '189' while stream is not active; the value may differ from what will be applied after streaming starts
+[11/30 15:03:32.995019][warning][733672][PresetHandler.cpp:337] Exporting ROI property '1060' while stream is not active; the value may differ from what will be applied after streaming starts
+[11/30 15:03:32.995965][info][733672][DeviceManager.cpp:200] Device created successfully! Name: Gemini 338Le, PID: 0x081b, SN/ID: CHL8A64000RD FW: 1.8.17
+[11/30 15:03:32.996056][info][733672][Pipeline.cpp:54] [CHL8A64000RD] Pipeline created with device: {name: Gemini 338Le, sn: CHL8A64000RD}, @0x100E04EA8
+[11/30 15:03:32.996111][info][733672][Pipeline.cpp:228] [CHL8A64000RD] Check and set config done!
+[11/30 15:03:32.996420][info][733672][Pipeline.cpp:266] [CHL8A64000RD] Try to start streams!
+[11/30 15:03:32.996708][info][733672][VideoSensor.cpp:62] [CHL8A64000RD] Try to start stream: {type: Color, format: MJPG, width: 640, height: 400, fps: 15}
+[11/30 15:03:32.996712][info][733672][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STOPPED to STARTING@Color
+[11/30 15:03:32.996714][info][733672][VideoSensor.cpp:131] [CHL8A64000RD] Start backend stream: {type: Color, format: MJPG, width: 640, height: 400, fps: 15}
+[11/30 15:03:32.997764][info][733672][VideoSensor.cpp:62] [CHL8A64000RD] Try to start stream: {type: Depth, format: Y16, width: 640, height: 400, fps: 15}
+[11/30 15:03:32.997766][info][733672][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STOPPED to STARTING@Depth
+[11/30 15:03:32.997768][info][733672][VideoSensor.cpp:131] [CHL8A64000RD] Start backend stream: {type: Depth, format: Y16, width: 640, height: 400, fps: 15}
+[11/30 15:03:33.001048][info][733672][Pipeline.cpp:293] [CHL8A64000RD] Start streams done!
+[11/30 15:03:33.001059][info][733672][Pipeline.cpp:250] [CHL8A64000RD] Pipeline start done!
+[11/30 15:03:33.101612][warning][733806][ObRTPUDPClient.cpp:151] Receive rtp packet timed out!
+[11/30 15:03:33.101659][warning][733803][ObRTPUDPClient.cpp:151] Receive rtp packet timed out!
+[11/30 15:03:33.188781][info][733805][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STARTING to STREAMING@Depth
+[11/30 15:03:33.244673][warning][733672][Pipeline.cpp:335] [CHL8A64000RD] Wait for frame timeout, you can try to increase the wait time! current timeout=100
+[11/30 15:03:33.722708][warning][733672][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:03:33.762544][info][733802][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STARTING to STREAMING@Color
+[11/30 15:03:33.762617][warning][733672][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:03:33.774271][warning][733672][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:03:33.785177][warning][733672][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:03:33.796266][warning][733672][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:03:33.807356][warning][733672][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:03:33.817502][warning][733672][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:03:33.827786][warning][733672][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:03:33.838002][warning][733672][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:03:36.207275][warning][733907][ObRTPUDPClient.cpp:151] Receive rtp packet timed out! [**6 logs in 3105ms, last: 15:03:33.718273**]
+[11/30 15:03:36.357363][warning][733910][Pipeline.cpp:335] [CHL8A64000RD] Wait for frame timeout, you can try to increase the wait time! current timeout=100 [**4 logs in 3112ms, last: 15:03:33.704101**]
+[11/30 15:03:38.193863][info][733805][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=15.184814fps
+[11/30 15:03:38.193908][info][733906][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=15.187849fps
+[11/30 15:03:38.767625][info][733802][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=15.184814fps
+[11/30 15:03:38.767650][info][733920][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=15.184814fps
+[11/30 15:03:43.199080][info][733805][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:03:43.199133][info][733906][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.982021fps
+[11/30 15:03:43.772747][info][733802][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:03:43.772769][info][733920][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:03:48.204173][info][733805][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.982021fps
+[11/30 15:03:48.204222][info][733906][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:03:48.777905][info][733802][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:03:48.777926][info][733920][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:03:53.209312][info][733805][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:03:53.209363][info][733906][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:03:53.783082][info][733802][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.982021fps
+[11/30 15:03:53.783110][info][733920][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.982021fps
+[11/30 15:03:58.214454][info][733805][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:03:58.214499][info][733906][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:03:58.788213][info][733802][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:03:58.788239][info][733920][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:04:03.219606][info][733805][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:04:03.219656][info][733906][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:04:03.793258][info][733802][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:04:03.793286][info][733920][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:04:08.224769][info][733805][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:04:08.224826][info][733906][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:04:08.798513][info][733802][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:04:08.798541][info][733920][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:04:13.229909][info][733805][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:04:13.229954][info][733906][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.982021fps
+[11/30 15:04:13.803688][info][733802][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:04:13.803718][info][733920][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:04:18.235048][info][733805][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.982021fps
+[11/30 15:04:18.235127][info][733906][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:04:18.808814][info][733802][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:04:18.808871][info][733920][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:04:23.240212][info][733805][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:04:23.240262][info][733906][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:04:23.813901][info][733802][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.982021fps
+[11/30 15:04:23.813941][info][733920][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.982021fps
+[11/30 15:04:28.245360][info][733805][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:04:28.245403][info][733906][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:04:28.819121][info][733802][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:04:28.819142][info][733920][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:04:33.250515][info][733805][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:04:33.250565][info][733906][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:04:33.824272][info][733802][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:04:33.824296][info][733920][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:04:36.120215][info][733672][Pipeline.cpp:367] [CHL8A64000RD] Try to stop pipeline!
+[11/30 15:04:36.120223][info][733672][Pipeline.cpp:343] [CHL8A64000RD] Try to stop streams!
+[11/30 15:04:36.120481][info][733672][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STREAMING to STOPPING@Depth
+[11/30 15:04:36.137146][info][733672][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STOPPING to STOPPED@Depth
+[11/30 15:04:36.137204][info][733672][Pipeline.cpp:357] [CHL8A64000RD] Sensor stream stopped, sensorType=Depth
+[11/30 15:04:36.137541][info][733672][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STREAMING to STOPPING@Color
+[11/30 15:04:36.137702][info][733672][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STOPPING to STOPPED@Color
+[11/30 15:04:36.137744][info][733672][Pipeline.cpp:357] [CHL8A64000RD] Sensor stream stopped, sensorType=Color
+[11/30 15:04:36.137746][info][733672][Pipeline.cpp:363] [CHL8A64000RD] Stop streams done!
+[11/30 15:04:36.138052][info][733672][Pipeline.cpp:393] [CHL8A64000RD] Stop pipeline done!
+[11/30 15:04:36.140827][info][733672][Pipeline.cpp:65] [CHL8A64000RD] Pipeline destroyed! @0x100E04EA8
+[11/30 15:04:36.141300][info][733672][SensorBase.cpp:61] [CHL8A64000RD] SensorBase is destroyed
+[11/30 15:04:36.141315][info][733672][SensorBase.cpp:61] [CHL8A64000RD] SensorBase is destroyed
+[11/30 15:22:23.624327][info][788239][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[11/30 15:22:23.624444][info][788239][MacUsbPal.cpp:213] Create PollingDeviceWatcher!
+[11/30 15:22:23.624447][info][788239][DeviceManager.cpp:25] Current found device(s): (0)
+[11/30 15:22:23.624705][info][788239][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 15:22:24.644754][info][788239][DeviceManager.cpp:25] Current device(s) list: (1)
+[11/30 15:22:24.644768][info][788239][DeviceManager.cpp:30] 	- Name: Gemini 338Le, PID: 0x081b, SN/ID: CHL8A64000RD, Connection: Ethernet, MAC:54:14:FD:26:D0:20, ip:192.168.1.10
+[11/30 15:22:24.644771][info][788239][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 15:22:24.650349][info][788239][DeviceBase.cpp:833] key: AppSlot,value:2
+[11/30 15:22:24.650351][info][788239][DeviceBase.cpp:833] key: HwType,value:L2
+[11/30 15:22:24.650352][info][788239][DeviceBase.cpp:833] key: HwVer,value:V1.1
+[11/30 15:22:24.650352][info][788239][DeviceBase.cpp:833] key: IspFwVer,value:20260620
+[11/30 15:22:24.650353][info][788239][DeviceBase.cpp:833] key: IspNeedVer,value:20250930
+[11/30 15:22:24.650354][info][788239][DeviceBase.cpp:833] key: PresetVer,value:0.0.2
+[11/30 15:22:24.835637][warning][788239][PropertyConfigHandler.hpp:53] Unsupported property '141', skipping getting, return nullvalue
+[11/30 15:22:24.837194][warning][788239][ObRTPUDPClient.cpp:53] SO_RCVBUF configuration failed. Current buffer size=8388608 bytes, RTP streaming requires at least 134217728 bytes(128MB) receive buffer. Please increase the system UDP receive buffer limit.
+[11/30 15:22:24.849755][warning][788239][PropertyConfigHandler.hpp:95] Exporting property '190' while stream is not active; the value may differ from what will be applied after streaming starts
+[11/30 15:22:24.852846][warning][788239][PresetHandler.cpp:337] Exporting ROI property '1061' while stream is not active; the value may differ from what will be applied after streaming starts
+[11/30 15:22:24.853991][warning][788239][PresetHandler.cpp:710] Exporting disparity search properties while stream is not active; the values may differ from what will be applied after streaming starts
+[11/30 15:22:24.856388][warning][788239][ObRTPUDPClient.cpp:53] SO_RCVBUF configuration failed. Current buffer size=8388608 bytes, RTP streaming requires at least 134217728 bytes(128MB) receive buffer. Please increase the system UDP receive buffer limit.
+[11/30 15:22:24.887322][warning][788239][PropertyConfigHandler.hpp:95] Exporting property '189' while stream is not active; the value may differ from what will be applied after streaming starts
+[11/30 15:22:24.893082][warning][788239][PresetHandler.cpp:337] Exporting ROI property '1060' while stream is not active; the value may differ from what will be applied after streaming starts
+[11/30 15:22:24.893864][info][788239][DeviceManager.cpp:200] Device created successfully! Name: Gemini 338Le, PID: 0x081b, SN/ID: CHL8A64000RD FW: 1.8.17
+[11/30 15:22:24.893982][info][788239][Pipeline.cpp:54] [CHL8A64000RD] Pipeline created with device: {name: Gemini 338Le, sn: CHL8A64000RD}, @0x88FC00718
+[11/30 15:22:24.894286][info][788239][Pipeline.cpp:228] [CHL8A64000RD] Check and set config done!
+[11/30 15:22:24.894607][info][788239][Pipeline.cpp:266] [CHL8A64000RD] Try to start streams!
+[11/30 15:22:24.894889][info][788239][VideoSensor.cpp:62] [CHL8A64000RD] Try to start stream: {type: Color, format: MJPG, width: 640, height: 400, fps: 15}
+[11/30 15:22:24.894895][info][788239][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STOPPED to STARTING@Color
+[11/30 15:22:24.894897][info][788239][VideoSensor.cpp:131] [CHL8A64000RD] Start backend stream: {type: Color, format: MJPG, width: 640, height: 400, fps: 15}
+[11/30 15:22:24.895761][info][788239][VideoSensor.cpp:62] [CHL8A64000RD] Try to start stream: {type: Depth, format: Y16, width: 640, height: 400, fps: 15}
+[11/30 15:22:24.895764][info][788239][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STOPPED to STARTING@Depth
+[11/30 15:22:24.895767][info][788239][VideoSensor.cpp:131] [CHL8A64000RD] Start backend stream: {type: Depth, format: Y16, width: 640, height: 400, fps: 15}
+[11/30 15:22:24.899372][info][788239][Pipeline.cpp:293] [CHL8A64000RD] Start streams done!
+[11/30 15:22:24.899374][info][788239][Pipeline.cpp:250] [CHL8A64000RD] Pipeline start done!
+[11/30 15:22:24.996768][warning][788348][ObRTPUDPClient.cpp:151] Receive rtp packet timed out!
+[11/30 15:22:24.997817][warning][788351][ObRTPUDPClient.cpp:151] Receive rtp packet timed out!
+[11/30 15:22:25.087144][info][788350][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STARTING to STREAMING@Depth
+[11/30 15:22:25.147863][warning][788239][Pipeline.cpp:335] [CHL8A64000RD] Wait for frame timeout, you can try to increase the wait time! current timeout=100
+[11/30 15:22:25.623708][warning][788239][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:22:25.660853][info][788347][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STARTING to STREAMING@Color
+[11/30 15:22:25.660924][warning][788239][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:22:25.671289][warning][788239][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:22:25.681909][warning][788239][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:22:25.693006][warning][788239][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:22:25.704143][warning][788239][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:22:25.714270][warning][788239][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:22:25.724541][warning][788239][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:22:25.734656][warning][788239][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:22:28.107845][warning][788444][ObRTPUDPClient.cpp:151] Receive rtp packet timed out! [**6 logs in 3111ms, last: 15:22:25.614084**]
+[11/30 15:22:28.262122][warning][788447][Pipeline.cpp:335] [CHL8A64000RD] Wait for frame timeout, you can try to increase the wait time! current timeout=100 [**4 logs in 3114ms, last: 15:22:25.607754**]
+[11/30 15:22:30.092233][info][788350][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=15.181782fps
+[11/30 15:22:30.092282][info][788443][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=15.184814fps
+[11/30 15:22:30.665975][info][788347][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=15.184814fps
+[11/30 15:22:30.666002][info][788453][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=15.184814fps
+[11/30 15:22:35.097375][info][788350][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:22:35.097420][info][788443][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:22:35.671147][info][788347][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:22:35.671174][info][788453][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:22:40.102534][info][788350][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:22:40.102578][info][788443][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:22:40.676309][info][788347][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.982021fps
+[11/30 15:22:40.676336][info][788453][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.982021fps
+[11/30 15:22:45.107722][info][788350][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:22:45.107767][info][788443][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:22:45.681469][info][788347][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:22:45.681492][info][788453][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:22:50.112864][info][788350][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:22:50.112908][info][788443][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:22:50.686616][info][788347][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:22:50.686640][info][788453][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:22:55.118012][info][788350][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:22:55.118056][info][788443][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:22:55.691699][info][788347][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:22:55.691719][info][788453][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:23:00.123185][info][788350][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.982021fps
+[11/30 15:23:00.123230][info][788443][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.982021fps
+[11/30 15:23:00.696940][info][788347][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:23:00.696968][info][788453][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:23:05.128345][info][788350][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:23:05.128399][info][788443][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:23:05.702102][info][788347][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.982021fps
+[11/30 15:23:05.702130][info][788453][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.982021fps
+[11/30 15:23:10.133477][info][788350][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:23:10.133549][info][788443][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:23:10.707273][info][788347][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:23:10.707325][info][788453][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:23:15.138641][info][788350][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:23:15.138681][info][788443][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:23:15.712417][info][788347][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:23:15.712442][info][788453][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:23:20.143799][info][788350][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:23:20.143843][info][788443][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:23:20.717560][info][788347][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:23:20.717590][info][788453][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:23:25.148951][info][788350][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:23:25.148993][info][788443][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.982021fps
+[11/30 15:23:25.722721][info][788347][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:23:25.722748][info][788453][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:23:30.154108][info][788350][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.982021fps
+[11/30 15:23:30.154156][info][788443][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:23:30.727879][info][788347][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:23:30.727906][info][788453][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:23:35.159287][info][788350][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:23:35.159331][info][788443][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:23:35.733032][info][788347][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.982021fps
+[11/30 15:23:35.733057][info][788453][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.982021fps
+[11/30 15:23:38.980385][info][788239][Pipeline.cpp:367] [CHL8A64000RD] Try to stop pipeline!
+[11/30 15:23:38.980394][info][788239][Pipeline.cpp:343] [CHL8A64000RD] Try to stop streams!
+[11/30 15:23:38.980741][info][788239][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STREAMING to STOPPING@Depth
+[11/30 15:23:38.980781][info][788239][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STOPPING to STOPPED@Depth
+[11/30 15:23:38.980829][info][788239][Pipeline.cpp:357] [CHL8A64000RD] Sensor stream stopped, sensorType=Depth
+[11/30 15:23:38.981084][info][788239][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STREAMING to STOPPING@Color
+[11/30 15:23:38.981302][info][788239][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STOPPING to STOPPED@Color
+[11/30 15:23:38.981343][info][788239][Pipeline.cpp:357] [CHL8A64000RD] Sensor stream stopped, sensorType=Color
+[11/30 15:23:38.981345][info][788239][Pipeline.cpp:363] [CHL8A64000RD] Stop streams done!
+[11/30 15:23:38.981651][info][788239][Pipeline.cpp:393] [CHL8A64000RD] Stop pipeline done!
+[11/30 15:23:38.986128][info][788239][Pipeline.cpp:65] [CHL8A64000RD] Pipeline destroyed! @0x88FC00718
+[11/30 15:23:38.986777][info][788239][SensorBase.cpp:61] [CHL8A64000RD] SensorBase is destroyed
+[11/30 15:23:38.986797][info][788239][SensorBase.cpp:61] [CHL8A64000RD] SensorBase is destroyed
+[11/30 15:24:29.318216][info][793674][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[11/30 15:24:29.318326][info][793674][MacUsbPal.cpp:213] Create PollingDeviceWatcher!
+[11/30 15:24:29.318329][info][793674][DeviceManager.cpp:25] Current found device(s): (0)
+[11/30 15:24:29.318485][info][793674][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 15:24:30.323946][info][793674][DeviceManager.cpp:25] Current device(s) list: (1)
+[11/30 15:24:30.323972][info][793674][DeviceManager.cpp:30] 	- Name: Gemini 338Le, PID: 0x081b, SN/ID: CHL8A64000RD, Connection: Ethernet, MAC:54:14:FD:26:D0:20, ip:192.168.1.10
+[11/30 15:24:30.323978][info][793674][DeviceManager.cpp:488] Enable net device enumeration: true
+[11/30 15:24:30.330708][info][793674][DeviceBase.cpp:833] key: AppSlot,value:2
+[11/30 15:24:30.330718][info][793674][DeviceBase.cpp:833] key: HwType,value:L2
+[11/30 15:24:30.330720][info][793674][DeviceBase.cpp:833] key: HwVer,value:V1.1
+[11/30 15:24:30.330721][info][793674][DeviceBase.cpp:833] key: IspFwVer,value:20260620
+[11/30 15:24:30.330722][info][793674][DeviceBase.cpp:833] key: IspNeedVer,value:20250930
+[11/30 15:24:30.330723][info][793674][DeviceBase.cpp:833] key: PresetVer,value:0.0.2
+[11/30 15:24:30.513720][warning][793674][PropertyConfigHandler.hpp:53] Unsupported property '141', skipping getting, return nullvalue
+[11/30 15:24:30.515634][warning][793674][ObRTPUDPClient.cpp:53] SO_RCVBUF configuration failed. Current buffer size=8388608 bytes, RTP streaming requires at least 134217728 bytes(128MB) receive buffer. Please increase the system UDP receive buffer limit.
+[11/30 15:24:30.528927][warning][793674][PropertyConfigHandler.hpp:95] Exporting property '190' while stream is not active; the value may differ from what will be applied after streaming starts
+[11/30 15:24:30.531963][warning][793674][PresetHandler.cpp:337] Exporting ROI property '1061' while stream is not active; the value may differ from what will be applied after streaming starts
+[11/30 15:24:30.533448][warning][793674][PresetHandler.cpp:710] Exporting disparity search properties while stream is not active; the values may differ from what will be applied after streaming starts
+[11/30 15:24:30.535801][warning][793674][ObRTPUDPClient.cpp:53] SO_RCVBUF configuration failed. Current buffer size=8388608 bytes, RTP streaming requires at least 134217728 bytes(128MB) receive buffer. Please increase the system UDP receive buffer limit.
+[11/30 15:24:30.568832][warning][793674][PropertyConfigHandler.hpp:95] Exporting property '189' while stream is not active; the value may differ from what will be applied after streaming starts
+[11/30 15:24:30.574258][warning][793674][PresetHandler.cpp:337] Exporting ROI property '1060' while stream is not active; the value may differ from what will be applied after streaming starts
+[11/30 15:24:30.575262][info][793674][DeviceManager.cpp:200] Device created successfully! Name: Gemini 338Le, PID: 0x081b, SN/ID: CHL8A64000RD FW: 1.8.17
+[11/30 15:24:30.575401][info][793674][Pipeline.cpp:54] [CHL8A64000RD] Pipeline created with device: {name: Gemini 338Le, sn: CHL8A64000RD}, @0x864A70318
+[11/30 15:24:30.575705][info][793674][Pipeline.cpp:228] [CHL8A64000RD] Check and set config done!
+[11/30 15:24:30.575940][info][793674][Pipeline.cpp:266] [CHL8A64000RD] Try to start streams!
+[11/30 15:24:30.576147][info][793674][VideoSensor.cpp:62] [CHL8A64000RD] Try to start stream: {type: Color, format: MJPG, width: 640, height: 400, fps: 15}
+[11/30 15:24:30.576152][info][793674][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STOPPED to STARTING@Color
+[11/30 15:24:30.576154][info][793674][VideoSensor.cpp:131] [CHL8A64000RD] Start backend stream: {type: Color, format: MJPG, width: 640, height: 400, fps: 15}
+[11/30 15:24:30.578364][info][793674][VideoSensor.cpp:62] [CHL8A64000RD] Try to start stream: {type: Depth, format: Y16, width: 640, height: 400, fps: 15}
+[11/30 15:24:30.578382][info][793674][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STOPPED to STARTING@Depth
+[11/30 15:24:30.578389][info][793674][VideoSensor.cpp:131] [CHL8A64000RD] Start backend stream: {type: Depth, format: Y16, width: 640, height: 400, fps: 15}
+[11/30 15:24:30.580288][info][793674][Pipeline.cpp:293] [CHL8A64000RD] Start streams done!
+[11/30 15:24:30.580289][info][793674][Pipeline.cpp:250] [CHL8A64000RD] Pipeline start done!
+[11/30 15:24:30.681015][warning][793780][ObRTPUDPClient.cpp:151] Receive rtp packet timed out!
+[11/30 15:24:30.681053][warning][793783][ObRTPUDPClient.cpp:151] Receive rtp packet timed out!
+[11/30 15:24:30.768040][info][793782][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STARTING to STREAMING@Depth
+[11/30 15:24:30.844837][warning][793674][Pipeline.cpp:335] [CHL8A64000RD] Wait for frame timeout, you can try to increase the wait time! current timeout=100
+[11/30 15:24:31.314136][warning][793674][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:24:31.341758][info][793779][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STARTING to STREAMING@Color
+[11/30 15:24:31.341827][warning][793674][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:24:31.353509][warning][793674][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:24:31.364632][warning][793674][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:24:31.375920][warning][793674][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:24:31.386593][warning][793674][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:24:31.396897][warning][793674][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:24:31.407190][warning][793674][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:24:31.417388][warning][793674][Align.cpp:166] No other frame or align profile or to profile found!
+[11/30 15:24:33.787682][warning][793835][ObRTPUDPClient.cpp:151] Receive rtp packet timed out! [**6 logs in 3106ms, last: 15:24:31.295224**]
+[11/30 15:24:33.957755][warning][793838][Pipeline.cpp:335] [CHL8A64000RD] Wait for frame timeout, you can try to increase the wait time! current timeout=100 [**4 logs in 3112ms, last: 15:24:31.301578**]
+[11/30 15:24:35.773133][info][793782][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=15.184814fps
+[11/30 15:24:35.773190][info][793834][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=15.187849fps
+[11/30 15:24:36.346895][info][793779][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=15.184814fps
+[11/30 15:24:36.346922][info][793850][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=15.184814fps
+[11/30 15:24:40.778269][info][793782][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:24:40.778325][info][793834][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:24:41.352045][info][793779][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:24:41.352075][info][793850][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:24:45.784100][info][793782][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.982021fps
+[11/30 15:24:45.784154][info][793834][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.982021fps
+[11/30 15:24:46.357182][info][793779][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:24:46.357209][info][793850][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:24:50.789277][info][793782][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:24:50.789333][info][793834][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:24:51.362349][info][793779][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:24:51.362374][info][793850][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:24:55.794419][info][793782][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:24:55.794469][info][793834][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:24:56.367496][info][793779][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:24:56.367522][info][793850][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:25:00.799564][info][793782][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:25:00.799613][info][793834][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.982021fps
+[11/30 15:25:01.372654][info][793779][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.982021fps
+[11/30 15:25:01.372685][info][793850][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.982021fps
+[11/30 15:25:05.804735][info][793782][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.982021fps
+[11/30 15:25:05.804796][info][793834][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:25:06.377825][info][793779][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:25:06.377850][info][793850][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:25:10.809886][info][793782][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.985015fps
+[11/30 15:25:10.809934][info][793834][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.985015fps
+[11/30 15:25:11.382971][info][793779][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:25:11.382995][info][793850][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:25:15.814372][info][793782][VideoSensor.cpp:181] [CHL8A64000RD] Depth backend frame callback, frameRate=14.988009fps
+[11/30 15:25:15.814459][info][793834][SensorBase.cpp:415] [CHL8A64000RD] Depth Streaming... frameRate=14.988009fps
+[11/30 15:25:16.388119][info][793779][VideoSensor.cpp:181] [CHL8A64000RD] Color backend frame callback, frameRate=14.985015fps
+[11/30 15:25:16.388174][info][793850][SensorBase.cpp:415] [CHL8A64000RD] Color Streaming... frameRate=14.985015fps
+[11/30 15:25:20.552644][info][793674][Pipeline.cpp:367] [CHL8A64000RD] Try to stop pipeline!
+[11/30 15:25:20.552651][info][793674][Pipeline.cpp:343] [CHL8A64000RD] Try to stop streams!
+[11/30 15:25:20.552897][info][793674][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STREAMING to STOPPING@Depth
+[11/30 15:25:20.569592][info][793674][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STOPPING to STOPPED@Depth
+[11/30 15:25:20.569657][info][793674][Pipeline.cpp:357] [CHL8A64000RD] Sensor stream stopped, sensorType=Depth
+[11/30 15:25:20.569999][info][793674][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STREAMING to STOPPING@Color
+[11/30 15:25:20.570168][info][793674][SensorBase.cpp:224] [CHL8A64000RD] Stream state changed from STOPPING to STOPPED@Color
+[11/30 15:25:20.570211][info][793674][Pipeline.cpp:357] [CHL8A64000RD] Sensor stream stopped, sensorType=Color
+[11/30 15:25:20.570213][info][793674][Pipeline.cpp:363] [CHL8A64000RD] Stop streams done!
+[11/30 15:25:20.570514][info][793674][Pipeline.cpp:393] [CHL8A64000RD] Stop pipeline done!
+[11/30 15:25:20.573926][info][793674][Pipeline.cpp:65] [CHL8A64000RD] Pipeline destroyed! @0x864A70318
+[11/30 15:25:20.574534][info][793674][SensorBase.cpp:61] [CHL8A64000RD] SensorBase is destroyed
+[11/30 15:25:20.574549][info][793674][SensorBase.cpp:61] [CHL8A64000RD] SensorBase is destroyed

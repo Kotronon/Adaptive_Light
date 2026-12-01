@@ -1,4 +1,3 @@
-
 """
 RGB-D Hand Marker Tracking
 Orbbec Gemini 338Le
@@ -14,6 +13,7 @@ Orbbec Gemini 338Le
 Press Q or ESC to quit.
 Press R to reset position smoothing.
 Press S to save HSV settings.
+Press C to calibrate the cameras with the ChArUco board.
 """
 
 import cv2
@@ -32,6 +32,18 @@ from pyorbbecsdk import (
     AlignFilter,
 )
 
+from hand_detector import HandDetector
+from charuco_calibration import (
+    calibrate_cameras,
+    camera_to_board,
+    load_camera_calibration,
+    project_board_point,
+)
+from visualization import (
+    draw_landmarks,
+    draw_marker,
+    HSV_WINDOW,
+)
 
 # ============================================================
 # CONFIGURATION
@@ -39,10 +51,16 @@ from pyorbbecsdk import (
 
 HSV_FILE = Path(__file__).with_name("hsv_config.json")
 
-HSV_DEFAULT = [95, 80, 50, 135, 255, 255]
+HSV_DEFAULT = [90, 50, 20, 140, 255, 255]
 
-MIN_MARKER_AREA = 800
+MIN_MARKER_AREA = 80
 MAX_MARKER_AREA = float("inf")
+MIN_GLOVE_SCORE = 0.55
+MAX_HAND_ASSOCIATION_JUMP_FRACTION = 0.16
+HAND_ASSOCIATION_MARGIN_FRACTION = 0.03
+MAX_MISSED_HAND_FRAMES = 30
+MAX_POSITION_HOLD_FRAMES = 15
+MAX_WORLD_ASSOCIATION_DISTANCE_M = 0.18
 
 MIN_DEPTH_MM = 250
 MAX_DEPTH_MM = 3000
@@ -53,34 +71,17 @@ ALPHA = 0.3
 
 PRINT_INTERVAL = 0.2
 
-KERNEL = np.ones((5, 5), np.uint8)
-
-TRACK_WINDOW = "Hand Tracking"
-MASK_WINDOW = "HSV Mask"
-DEPTH_WINDOW = "Aligned Depth"
-HSV_WINDOW = "HSV Settings"
-
-
-
-
-
+KERNEL = np.ones((3, 3), np.uint8)
 
 
 # ============================================================
 # CAMERA INITIALIZATION
 # ============================================================
 
-def initialize_camera():
 
-    ctx = Context()
-    ctx.enable_net_device_enumeration(True)
 
-    devices = ctx.query_devices()
+def initialize_camera(device):
 
-    if devices.get_count() == 0:
-        raise RuntimeError("No Orbbec camera found.")
-
-    device = devices.get_device_by_index(0)
     info = device.get_device_info()
 
     print("Camera:", info.get_name())
@@ -118,7 +119,65 @@ def initialize_camera():
     print("RGB and depth streams started.")
     print("Depth-to-color alignment enabled.")
 
-    return ctx, pipeline, align_filter
+    return pipeline, align_filter
+
+
+def initialize_cameras():
+
+    ctx = Context()
+    ctx.enable_net_device_enumeration(True)
+
+    devices = ctx.query_devices()
+    count = devices.get_count()
+
+    print(f"Detected cameras: {count}")
+
+    if count == 0:
+        raise RuntimeError("No Orbbec camera found.")
+
+    cameras = []
+
+    for i in range(count):
+
+        name = f"Camera {i + 1}"
+
+        print(f"\nOpening camera {i + 1}/{count}")
+
+        device = devices.get_device_by_index(i)
+
+        print(f"{name} successfully opened")
+
+        # Initialize pipeline only once per camera
+        pipeline, align_filter = initialize_camera(device)
+
+        cameras.append({
+            "name": name,
+            "device": device,
+            "pipeline": pipeline,
+            "align_filter": align_filter,
+            "hand_detector": HandDetector(name),
+            "smoothed_position": None,
+            "K": None,
+            "D": None,
+            "board_to_camera_rvec": None,
+            "board_to_camera_tvec": None,
+            "world_position": None,
+            "last_image": None,
+            "last_palm": None,
+            "missed_hand_frames": 0,
+            "position_missed_frames": 0,
+            "preferred_side": "left" if i == 0 else "right",
+            "last_frame_time": time.monotonic(),
+            "fps": 0.0,
+            "last_print": 0.0,
+            "display_hands": [],
+            "display_marker": None,
+            "display_mask": None,
+            "display_status": "NO FRAME",
+            "display_valid": False,
+        })
+
+    return ctx, cameras
 
 
 # ============================================================
@@ -200,7 +259,7 @@ def initialize_hsv_controls():
     values = load_hsv_settings()
 
     cv2.namedWindow(HSV_WINDOW, cv2.WINDOW_NORMAL)
-    cv2.resizeWindow(HSV_WINDOW, 420, 300)
+    cv2.resizeWindow(HSV_WINDOW, 960, 720)
 
     names = [
         "H min", "S min", "V min",
@@ -258,26 +317,126 @@ def save_hsv_settings():
 # COLOR MARKER DETECTION
 # ============================================================
 
-def detect_marker(image):
+def get_palm_center(points):
+
+    palm_indices = [0, 5, 9, 13, 17]
+
+    palm_center = np.mean(
+        points[palm_indices],
+        axis=0
+    )
+
+    return tuple(map(int, np.round(palm_center)))
+
+
+
+def detect_marker(image, hands, camera_name, last_palm=None, preferred_side=None):
 
     hsv = cv2.cvtColor(
         image, cv2.COLOR_BGR2HSV
     )
+    
 
     lower, upper = get_hsv_settings()
 
     mask = cv2.inRange(hsv, lower, upper)
-
     mask = cv2.morphologyEx(
-        mask, cv2.MORPH_OPEN, KERNEL
+        mask,
+        cv2.MORPH_CLOSE,
+        np.ones((5, 5), np.uint8),
+    )
+    mask = cv2.morphologyEx(
+        mask,
+        cv2.MORPH_OPEN,
+        KERNEL,
     )
 
-    mask = cv2.morphologyEx(
-        mask, cv2.MORPH_CLOSE, KERNEL
+    # No anatomical hand detected
+    if not hands:
+        return None, mask, "NO HAND LANDMARKS"
+
+    # Score each hand separately so another glove cannot steal its contour.
+    valid_hands = []
+    for points in hands:
+        points = np.asarray(points, dtype=np.int32)
+        score = glove_score(points, mask)
+        if score >= MIN_GLOVE_SCORE:
+            valid_hands.append((score, points, get_palm_center(points)))
+
+    # No blue glove detected
+    if not valid_hands:
+        return None, mask, "NO BLUE HAND LANDMARKS"
+
+    if last_palm is not None:
+        max_jump = (
+            MAX_HAND_ASSOCIATION_JUMP_FRACTION
+            * np.hypot(mask.shape[1], mask.shape[0])
+        )
+        distances = [
+            (
+                np.linalg.norm(
+                    np.asarray(candidate[2]) - np.asarray(last_palm)
+                ),
+                candidate,
+            )
+            for candidate in valid_hands
+        ]
+        nearby_hands = [
+            item for item in distances if item[0] <= max_jump
+        ]
+        if not nearby_hands:
+            return None, mask, "PREVIOUS HAND NOT FOUND"
+        nearby_hands.sort(key=lambda item: item[0])
+        ambiguity_margin = (
+            HAND_ASSOCIATION_MARGIN_FRACTION
+            * np.hypot(mask.shape[1], mask.shape[0])
+        )
+        if (
+            len(nearby_hands) > 1
+            and nearby_hands[1][0] - nearby_hands[0][0]
+            < ambiguity_margin
+        ):
+            return None, mask, "AMBIGUOUS HANDS - HOLDING TRACK"
+        best_score, selected_hand, palm_center = nearby_hands[0][1]
+    else:
+        nearby_hands = []
+        if preferred_side == "left":
+            best_score, selected_hand, palm_center = min(
+                valid_hands,
+                key=lambda candidate: candidate[2][0],
+            )
+        elif preferred_side == "right":
+            best_score, selected_hand, palm_center = max(
+                valid_hands,
+                key=lambda candidate: candidate[2][0],
+            )
+        else:
+            best_score, selected_hand, palm_center = max(
+                valid_hands,
+                key=lambda candidate: candidate[0],
+            )
+    hand_mask = np.zeros_like(mask)
+    hull = cv2.convexHull(selected_hand)
+    cv2.fillConvexPoly(hand_mask, hull, 255)
+    hand_mask = cv2.dilate(
+        hand_mask,
+        np.ones((13, 13), np.uint8),
+    )
+
+    hand_color_mask = cv2.bitwise_and(mask, hand_mask)
+    hand_color_mask = cv2.morphologyEx(
+        hand_color_mask,
+        cv2.MORPH_CLOSE,
+        np.ones((5, 5), np.uint8),
+    )
+    hand_color_mask = cv2.morphologyEx(
+        hand_color_mask,
+        cv2.MORPH_OPEN,
+        KERNEL,
     )
 
     contours, _ = cv2.findContours(
-        mask,
+        hand_color_mask,
         cv2.RETR_EXTERNAL,
         cv2.CHAIN_APPROX_SIMPLE
     )
@@ -290,7 +449,7 @@ def detect_marker(image):
     ]
 
     if not valid_contours:
-        return None, mask, "NO GLOVE"
+        return None, hand_color_mask, "NO BLUE GLOVE REGION"
 
     # Select largest blue object
     contour = max(
@@ -298,51 +457,27 @@ def detect_marker(image):
         key=cv2.contourArea
     )
 
-    # Calculate center of glove
-    moments = cv2.moments(contour)
+    u, v = palm_center
 
-    if moments["m00"] == 0:
-        return None, mask, "INVALID GLOVE"
-
-    u = int(moments["m10"] / moments["m00"])
-    v = int(moments["m01"] / moments["m00"])
-
-    # Create glove mask
-    marker_mask = np.zeros_like(mask)
-
-    cv2.drawContours(
-        marker_mask, [contour],
-        -1, 255, thickness=-1
-    )
-
-    marker_mask = cv2.bitwise_and(
-        marker_mask, mask
-    )
-
-    # Remove boundary pixels
+    # Use all visible glove pixels for depth when the palm is occluded.
     marker_mask = cv2.erode(
-        marker_mask, KERNEL, iterations=1
+        hand_color_mask,
+        KERNEL,
+        iterations=1,
     )
-
-    # Restrict depth estimation to the center
-    center_mask = np.zeros_like(mask)
-
-    cv2.circle(
-        center_mask, (u, v), 20, 255, -1
-    )
-
-    marker_mask = cv2.bitwise_and(
-        marker_mask, center_mask
-    )
+    if not np.any(marker_mask):
+        marker_mask = hand_color_mask
 
     result = {
         "center": (u, v),
         "contour": contour,
         "mask": marker_mask,
-        "area": cv2.contourArea(contour)
+        "area": cv2.contourArea(contour),
+        "landmarks": selected_hand,
+        "score": best_score,
     }
 
-    return result, mask, "GLOVE FOUND"
+    return result, hand_color_mask, "GLOVE FOUND"
 
 # ============================================================
 # DEPTH PROCESSING
@@ -459,57 +594,324 @@ def smooth_position(current, previous):
     )
 
 
-# ============================================================
-# VISUALIZATION
-# ============================================================
+def fuse_world_positions(cameras, previous_position=None):
 
-def visualize_depth(depth_mm):
+    observations = [
+        (camera, camera["world_position"])
+        for camera in cameras
+        if camera["world_position"] is not None
+    ]
+    if not observations:
+        return None
 
-    depth_vis = np.clip(
-        (depth_mm - MIN_DEPTH_MM)
-        / (MAX_DEPTH_MM - MIN_DEPTH_MM)
-        * 255,
-        0,
-        255
-    ).astype(np.uint8)
+    primary_observation = next(
+        (
+            position
+            for camera, position in observations
+            if camera["name"] == "Camera 1"
+        ),
+        None,
+    )
+    if primary_observation is not None:
+        reference = primary_observation
+    elif previous_position is not None:
+        reference = np.asarray(previous_position)
+    else:
+        reference = observations[0][1]
+    associated = [
+        position
+        for _, position in observations
+        if np.linalg.norm(position - reference)
+        <= MAX_WORLD_ASSOCIATION_DISTANCE_M
+    ]
+    if not associated:
+        return None
 
-    depth_vis = cv2.applyColorMap(
-        depth_vis, cv2.COLORMAP_JET
+    return np.mean(associated, axis=0)
+
+
+def glove_score(landmarks, hsv_mask):
+
+    h, w = hsv_mask.shape[:2]
+
+    scores = []
+    radius = 3
+
+    for x, y in landmarks:
+
+        x, y = int(x), int(y)
+
+        if not (0 <= x < w and 0 <= y < h):
+            scores.append(0.0)
+            continue
+
+        x1 = max(0, x - radius)
+        x2 = min(w, x + radius + 1)
+
+        y1 = max(0, y - radius)
+        y2 = min(h, y + radius + 1)
+
+        patch = hsv_mask[y1:y2, x1:x2]
+
+        blue_fraction = np.mean(patch > 0)
+
+        scores.append(blue_fraction)
+
+    visible_landmark_count = max(5, int(np.ceil(len(scores) * 0.7)))
+    landmark_score = float(
+        np.mean(
+            np.sort(scores)[-visible_landmark_count:]
+        )
     )
 
-    invalid = (
-        (depth_mm < MIN_DEPTH_MM)
-        | (depth_mm > MAX_DEPTH_MM)
+    # Additional palm color verification
+    palm_mask = np.zeros_like(hsv_mask)
+
+    palm_points = landmarks[[0, 5, 9, 13, 17]]
+    palm_hull = cv2.convexHull(
+        palm_points.astype(np.int32)
     )
 
-    depth_vis[invalid] = 0
+    cv2.fillConvexPoly(
+        palm_mask, palm_hull, 255
+    )
 
-    return depth_vis
+    palm_pixels = hsv_mask[palm_mask > 0]
+
+    if palm_pixels.size == 0:
+        return 0.0
+
+    palm_score = np.mean(palm_pixels > 0)
+
+    combined_score = float(
+        0.65 * landmark_score
+        + 0.35 * palm_score
+    )
 
 
-def draw_text(image, text, position, color=(255, 255, 255)):
+    return combined_score
 
-    cv2.putText(
+def process_camera(camera):
+
+    name = camera["name"]
+    camera["position_missed_frames"] += 1
+    if camera["position_missed_frames"] > MAX_POSITION_HOLD_FRAMES:
+        camera["smoothed_position"] = None
+        camera["world_position"] = None
+    camera["last_image"] = None
+    camera["display_hands"] = []
+    camera["display_marker"] = None
+    camera["display_mask"] = None
+    camera["display_status"] = "NO FRAME"
+    camera["display_valid"] = False
+
+    # ========================================================
+    # FRAME ACQUISITION
+    # ========================================================
+
+    frames = camera["pipeline"].wait_for_frames(100)
+
+    if frames is None:
+        return
+
+    # Align depth to RGB image
+    aligned = camera["align_filter"].process(frames)
+
+    if aligned is None:
+        return
+
+    aligned = aligned.as_frame_set()
+
+    if aligned is None:
+        return
+
+    color_frame = aligned.get_color_frame()
+    depth_frame = aligned.get_depth_frame()
+
+    if not color_frame or not depth_frame:
+        return
+
+    image = frame_to_bgr(color_frame)
+
+    if image is None:
+        return
+
+    camera["last_image"] = image.copy()
+
+    depth_mm = frame_to_depth(depth_frame)
+
+    # Check alignment
+    if image.shape[:2] != depth_mm.shape:
+
+        print(
+            f"{name} - Alignment mismatch:",
+            image.shape[:2],
+            depth_mm.shape
+        )
+
+        return
+
+    # ========================================================
+    # CAMERA CALIBRATION
+    # ========================================================
+
+    if camera["K"] is None:
+
+        camera_param = (
+            camera["pipeline"].get_camera_param()
+        )
+
+        intr = camera_param.rgb_intrinsic
+
+        if (
+            intr.width != image.shape[1]
+            or intr.height != image.shape[0]
+        ):
+            raise RuntimeError(
+                f"{name}: RGB calibration resolution mismatch"
+            )
+
+        camera["K"], camera["D"] = get_intrinsics(
+            camera_param
+        )
+
+        print(
+            f"{name} - Aligned image resolution:",
+            image.shape[1],
+            image.shape[0]
+        )
+
+    # ========================================================
+    # FPS ESTIMATION
+    # ========================================================
+
+    now = time.monotonic()
+
+    dt = now - camera["last_frame_time"]
+
+    camera["last_frame_time"] = now
+
+    if dt > 0:
+
+        camera["fps"] = (
+            0.9 * camera["fps"]
+            + 0.1 / dt
+        )
+
+    # ========================================================
+    # HAND DETECTION
+    # ========================================================
+
+    hands = camera["hand_detector"].detect(
         image,
-        text,
-        position,
-        cv2.FONT_HERSHEY_SIMPLEX,
-        0.6,
-        (0, 0, 0),
-        4,
-        cv2.LINE_AA
+        preferred_center=camera["last_palm"],
     )
 
-    cv2.putText(
+    marker, mask, status = detect_marker(
         image,
-        text,
-        position,
-        cv2.FONT_HERSHEY_SIMPLEX,
-        0.6,
-        color,
-        1,
-        cv2.LINE_AA
+        hands,
+        name,
+        camera["last_palm"],
+        camera["preferred_side"],
     )
+
+    if marker is not None:
+        camera["last_palm"] = np.asarray(
+            marker["center"], dtype=np.float32
+        )
+        camera["missed_hand_frames"] = 0
+    else:
+        camera["missed_hand_frames"] += 1
+        if camera["missed_hand_frames"] >= MAX_MISSED_HAND_FRAMES:
+            camera["last_palm"] = None
+
+    valid_tracking = False
+    depth = None
+    fraction = 0.0
+    
+
+
+    # ========================================================
+    # 3D POSITION RECONSTRUCTION
+    # ========================================================
+
+    if marker is not None:
+
+        u, v = marker["center"]
+
+        depth, fraction = estimate_depth(
+            depth_mm,
+            marker["mask"]
+        )
+
+        if depth is not None:
+
+            position = pixel_to_3d(
+                u,
+                v,
+                depth,
+                camera["K"],
+                camera["D"]
+            )
+
+            # Independent smoothing for each camera
+            camera["smoothed_position"] = smooth_position(
+                position,
+                camera["smoothed_position"]
+            )
+            camera["position_missed_frames"] = 0
+
+            if camera["board_to_camera_rvec"] is not None:
+                camera["world_position"] = camera_to_board(
+                    camera["smoothed_position"], camera
+                )
+            else:
+                camera["world_position"] = None
+
+            valid_tracking = True
+            status = "TRACKING"
+
+            x, y, z = camera["smoothed_position"]
+
+            if now - camera["last_print"] >= PRINT_INTERVAL:
+
+                print(
+                    f"{name} | "
+                    f"Palm position: "
+                    f"X={x:+.3f} m | "
+                    f"Y={y:+.3f} m | "
+                    f"Z={z:.3f} m | "
+                    f"FPS={camera['fps']:.1f}"
+                )
+
+                camera["last_print"] = now
+
+        else:
+
+            status = "INVALID DEPTH"
+
+    # Hold the last stable 3D position through brief detector/depth misses.
+    if not valid_tracking:
+        if (
+            camera["smoothed_position"] is not None
+            and camera["position_missed_frames"]
+            <= MAX_POSITION_HOLD_FRAMES
+        ):
+            status = "HOLDING TRACK"
+        else:
+            camera["smoothed_position"] = None
+            camera["world_position"] = None
+
+    camera["display_hands"] = (
+        [marker["landmarks"]]
+        if marker is not None and marker["landmarks"] is not None
+        else []
+    )
+    camera["display_marker"] = marker
+    camera["display_mask"] = mask
+    camera["display_status"] = status
+    camera["display_valid"] = valid_tracking
+
 
 
 # ============================================================
@@ -518,33 +920,12 @@ def draw_text(image, text, position, color=(255, 255, 255)):
 
 def main():
 
-    ctx, pipeline, align_filter = initialize_camera()
-
-    smoothed_position = None
-    K = None
-    D = None
-
-    last_print = 0.0
-    last_frame_time = time.monotonic()
-
-    fps = 0.0
+    ctx, cameras = initialize_cameras()
+    load_camera_calibration(cameras)
 
     try:
 
         initialize_hsv_controls()
-
-        for window in [
-            TRACK_WINDOW,
-            MASK_WINDOW,
-            DEPTH_WINDOW
-        ]:
-            cv2.namedWindow(window, cv2.WINDOW_NORMAL)
-            cv2.resizeWindow(window, 640, 480)
-
-        print("Q / ESC: quit")
-        print("R: reset smoothing")
-        print("S: save HSV settings")
-
 
         while True:
 
@@ -554,239 +935,144 @@ def main():
                 break
 
             elif key == ord("r"):
-                smoothed_position = None
+                for camera in cameras:
+                    camera["smoothed_position"] = None
+                    camera["world_position"] = None
+                    camera["last_palm"] = None
+                    camera["missed_hand_frames"] = 0
+                    camera["position_missed_frames"] = 0
 
             elif key == ord("s"):
                 save_hsv_settings()
 
-            frames = pipeline.wait_for_frames(100)
+            calibrate_requested = key == ord("c")
 
-            if frames is None:
-                smoothed_position = None
-                continue
+            for camera_index, camera in enumerate(cameras):
+                if camera_index > 0:
+                    reference_position = cameras[0]["world_position"]
+                    if reference_position is None:
+                        reference_position = cameras[0]["smoothed_position"]
 
-            # Align depth to RGB image
-            aligned = align_filter.process(frames)
+                    if (
+                        reference_position is not None
+                        and camera["board_to_camera_rvec"] is not None
+                        and camera["K"] is not None
+                    ):
+                        camera["last_palm"] = project_board_point(
+                            cameras[0]["world_position"]
+                            if cameras[0]["world_position"] is not None
+                            else reference_position,
+                            camera,
+                        )
+                process_camera(camera)
 
-            if aligned is None:
-                smoothed_position = None
-                continue
+            if calibrate_requested:
+                try:
+                    calibrate_cameras(cameras)
+                except (ValueError, cv2.error) as error:
+                    print("Kalibrierung fehlgeschlagen:", error)
 
-            aligned = aligned.as_frame_set()
+            target_camera = cameras[0]
+            camera_views = []
 
-            color_frame = aligned.get_color_frame()
-            depth_frame = aligned.get_depth_frame()
+            fused_position = fuse_world_positions(
+                cameras,
+                None,
+            )
 
-            if not color_frame or not depth_frame:
-                smoothed_position = None
-                continue
+            for camera in cameras:
+                if camera["last_image"] is None:
+                    continue
 
-            image = frame_to_bgr(color_frame)
-
-            if image is None:
-                continue
-
-            depth_mm = frame_to_depth(depth_frame)
-
-            # RGB and depth must have identical dimensions
-            if image.shape[:2] != depth_mm.shape:
-
-                print(
-                    "Alignment mismatch:",
-                    image.shape[:2],
-                    depth_mm.shape
+                view = camera["last_image"].copy()
+                draw_landmarks(view, camera["display_hands"])
+                draw_marker(
+                    view,
+                    camera["display_marker"],
+                    camera["display_valid"],
                 )
-
-                smoothed_position = None
-                continue
-
-            # Read camera calibration
-            if K is None:
-
-                camera_param = pipeline.get_camera_param()
-
-                intr = camera_param.rgb_intrinsic
 
                 if (
-                    intr.width != image.shape[1]
-                    or intr.height != image.shape[0]
+                    fused_position is not None
+                    and camera["board_to_camera_rvec"] is not None
+                    and camera["K"] is not None
                 ):
-                    raise RuntimeError(
-                        "RGB calibration resolution mismatch"
+                    pixel = project_board_point(fused_position, camera)
+                    cv2.drawMarker(
+                        view,
+                        pixel,
+                        (0, 0, 255),
+                        cv2.MARKER_CROSS,
+                        30,
+                        3,
                     )
 
-                K, D = get_intrinsics(camera_param)
-
-                print(
-                    "Aligned image resolution:",
-                    image.shape[1],
-                    image.shape[0]
-                )
-
-            # FPS estimation
-            now = time.monotonic()
-
-            dt = now - last_frame_time
-            last_frame_time = now
-
-            if dt > 0:
-                fps = 0.9 * fps + 0.1 / dt
-
-            # Detect colored marker
-            marker, mask, status = detect_marker(image)
-
-            depth_vis = visualize_depth(depth_mm)
-            
-
-            valid_tracking = False
-
-            if marker is not None:
-
-                u, v = marker["center"]
-
-                depth, fraction = estimate_depth(
-                    depth_mm,
-                    marker["mask"]
-                )
-
-                cv2.drawContours(
-                    image,
-                    [marker["contour"]],
-                    -1,
-                    (0, 255, 255),
-                    2
-                )
-
-                cv2.circle(
-                    image,
-                    (u, v),
-                    6,
-                    (0, 255, 255),
-                    -1
-                )
-
-                if depth is not None:
-
-                    position = pixel_to_3d(
-                        u, v, depth, K, D
-                    )
-
-                    smoothed_position = smooth_position(
-                        position,
-                        smoothed_position
-                    )
-
-                    x, y, z = smoothed_position
-
-                    valid_tracking = True
-                    status = "TRACKING"
-
-                    cv2.circle(
-                        image,
-                        (u, v),
-                        14,
-                        (0, 255, 0),
-                        2
-                    )
-
-                    cv2.circle(
-                        depth_vis,
-                        (u, v),
-                        14,
-                        (255, 255, 255),
-                        2
-                    )
-
-                    draw_text(
-                        image,
-                        f"X: {x:.3f} m",
-                        (20, 65)
-                    )
-
-                    draw_text(
-                        image,
-                        f"Y: {y:.3f} m",
-                        (20, 95)
-                    )
-
-                    draw_text(
-                        image,
-                        f"Z: {z:.3f} m",
-                        (20, 125)
-                    )
-
-                    draw_text(
-                        image,
-                        f"Depth: {depth:.0f} mm",
-                        (20, 155)
-                    )
-
-                    draw_text(
-                        image,
-                        f"Valid depth: {fraction:.0%}",
-                        (20, 185)
-                    )
-
-                    if now - last_print >= PRINT_INTERVAL:
-
-                        print(
-                            f"Hand position: "
-                            f"X={x:+.3f} m | "
-                            f"Y={y:+.3f} m | "
-                            f"Z={z:.3f} m | "
-                            f"FPS={fps:.1f}"
-                        )
-
-                        last_print = now
-
+                if camera["display_valid"]:
+                    camera_status = "TRACKING"
+                    camera_status_color = (0, 255, 0)
                 else:
-                    status = "INVALID DEPTH"
+                    camera_status = camera["display_status"]
+                    camera_status_color = (0, 0, 255)
 
-            if not valid_tracking:
-                smoothed_position = None
+                cv2.putText(
+                    view,
+                    camera_status,
+                    (20, 68),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.55,
+                    camera_status_color,
+                    2,
+                    cv2.LINE_AA,
+                )
 
-            status_color = (
-                (0, 255, 0)
-                if valid_tracking
-                else (0, 0, 255)
-            )
+                cv2.putText(
+                    view,
+                    f"FPS: {camera['fps']:.1f}",
+                    (20, view.shape[0] - 18),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.6,
+                    (255, 255, 255),
+                    2,
+                    cv2.LINE_AA,
+                )
 
-            draw_text(
-                image,
-                status,
-                (20, 30),
-                status_color
-            )
+                camera_views.append(view)
 
-            draw_text(
-                image,
-                f"FPS: {fps:.1f}",
-                (20, image.shape[0] - 20)
-            )
+            if camera_views:
+                common_height = min(view.shape[0] for view in camera_views)
+                resized_views = []
 
-            cv2.imshow(TRACK_WINDOW, image)
-            cv2.imshow(MASK_WINDOW, mask)
-            cv2.imshow(DEPTH_WINDOW, depth_vis)
+                for view in camera_views:
+                    scale = common_height / view.shape[0]
+                    resized_width = int(view.shape[1] * scale)
+                    resized_views.append(
+                        cv2.resize(view, (resized_width, common_height))
+                    )
 
-            # Keep HSV control window visible
-            settings_image = np.zeros(
-                (40, 400, 3),
-                dtype=np.uint8
-            )
+                display = cv2.hconcat(resized_views)
 
-            cv2.imshow(
-                HSV_WINDOW,
-                settings_image
-            )
+                cv2.putText(
+                    display,
+                    "Two-camera view: common hand tracking",
+                    (20, display.shape[0] - 55),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.65,
+                    (255, 255, 255),
+                    2,
+                    cv2.LINE_AA,
+                )
+
+                cv2.imshow(HSV_WINDOW, display)
 
     except KeyboardInterrupt:
         pass
 
     finally:
+        for camera in cameras:
+            camera["hand_detector"].close()
+            camera["pipeline"].stop()
 
-        pipeline.stop()
         cv2.destroyAllWindows()
-
         print("Tracking stopped.")
 
 

@@ -1,0 +1,45 @@
+{
+  "board": {
+    "squares_x": 6,
+    "squares_y": 4,
+    "square_length_m": 0.09,
+    "marker_length_m": 0.07,
+    "world_frame": "charuco_board"
+  },
+  "cameras": {
+    "Camera 1": {
+      "rotation": [
+        -0.7400972418163058,
+        -0.5272735217032094,
+        -1.2398789970806907
+      ],
+      "translation": [
+        -0.0795396590973753,
+        0.4339009660056337,
+        0.9215362687921242
+      ],
+      "dictionary": "DICT_4X4_50",
+      "legacy_pattern": true,
+      "detected_markers": 9,
+      "detected_corners": 9,
+      "reprojection_error_px": 0.2196420282125473
+    },
+    "Camera 2": {
+      "rotation": [
+        -0.847332057598235,
+        0.5933756356913931,
+        1.033815975719427
+      ],
+      "translation": [
+        -0.1218057692333414,
+        0.18414461347631708,
+        1.5013303997279603
+      ],
+      "dictionary": "DICT_4X4_50",
+      "legacy_pattern": true,
+      "detected_markers": 8,
+      "detected_corners": 8,
+      "reprojection_error_px": 0.11902852356433868
+    }
+  }
+}

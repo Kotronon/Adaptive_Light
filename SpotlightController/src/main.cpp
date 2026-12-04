@@ -23,6 +23,10 @@ const int HOME_WRIST_VER = 0;
 const int HOME_WRIST_ROT = 90;
 const int HOME_GRIPPER = 73;
 const unsigned long SERVO_STEP_INTERVAL_MS = 20;
+const int SPOT1_MIN_ANGLE = 40;
+const int SPOT1_MAX_ANGLE = 120;
+const int SPOT2_MIN_ANGLE = 10;
+const int SPOT2_MAX_ANGLE = 170;
 
 bool armEnabled = false;
 bool baseOnlyMode = false;
@@ -43,8 +47,10 @@ Servo spot2Tilt;
 
 void setupSpots() {
     // Arduino Uno AVR uses numeric pin IDs; D2/D4/etc. aliases are undefined.
-    spot1Pan.attach(2);
-    spot1Tilt.attach(4);
+    // On this wiring D2 is the tilt servo and D4 is pan for spot 1.
+    // Spot 2 wiring: D7 is pan and D8 is tilt.
+    spot1Tilt.attach(2);
+    spot1Pan.attach(4);
     spot2Pan.attach(7);
     spot2Tilt.attach(8);
 
@@ -64,11 +70,17 @@ bool handleSpotCommand(const String &cmd) {
         Serial.println("SPOT_ERROR");
         return true;
     }
+    
 
-    // Anfangs bewusst kleiner Winkelbereich
-    if (id < 1 || id > 2 ||
-        pan < 85 || pan > 95 ||
-        tilt < 85 || tilt > 95) {
+    if (id < 1 || id > 2) {
+        Serial.println("SPOT_LIMIT");
+        return true;
+    }
+
+    const int minAngle = id == 1 ? SPOT1_MIN_ANGLE : SPOT2_MIN_ANGLE;
+    const int maxAngle = id == 1 ? SPOT1_MAX_ANGLE : SPOT2_MAX_ANGLE;
+    if (pan < minAngle || pan > maxAngle ||
+        tilt < minAngle || tilt > maxAngle) {
         Serial.println("SPOT_LIMIT");
         return true;
     }

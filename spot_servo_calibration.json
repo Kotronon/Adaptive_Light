@@ -1,0 +1,420 @@
+{
+  "coordinate_frame": "base_marker_20_workspace_normalized",
+  "workspace_file": "workspace_base.json",
+  "camera_extrinsics_sha256": "f34531de9f79e0a5791b0ef46b2de28ad03fe2a2c26361440a4422f3a8b31073",
+  "camera": "Camera 1",
+  "angle_limits_deg": {
+    "min": 40,
+    "max": 120
+  },
+  "angle_limits_by_spot": {
+    "1": {
+      "min": 40,
+      "max": 120
+    },
+    "2": {
+      "min": 10,
+      "max": 170
+    }
+  },
+  "pan_offsets_used_deg": [
+    -5,
+    0,
+    5
+  ],
+  "tilt_offsets_used_deg": [
+    -8,
+    0,
+    8
+  ],
+  "mapping_type": "affine workspace position to pan/tilt angles",
+  "calibration_complete": true,
+  "requested_spot_ids": [
+    2
+  ],
+  "settings_by_spot": {
+    "1": {
+      "pan_offsets_deg": [
+        -5,
+        0,
+        5
+      ],
+      "tilt_offsets_deg": [
+        -8,
+        0,
+        8
+      ]
+    },
+    "2": {
+      "pan_offsets_deg": [
+        -5,
+        0,
+        5
+      ],
+      "tilt_offsets_deg": [
+        -8,
+        0,
+        8
+      ]
+    }
+  },
+  "models": {
+    "1": {
+      "features": [
+        "bias",
+        "workspace_u_normalized",
+        "workspace_v_normalized"
+      ],
+      "pan_coefficients_deg": [
+        115.47343886769939,
+        5.035188960109563,
+        4.95522610962378
+      ],
+      "tilt_coefficients_deg": [
+        61.44823390938974,
+        -1.3635539426285725,
+        9.643569715408182
+      ],
+      "fit_rmse_deg": [
+        2.6440068767771403,
+        2.624015857011221
+      ],
+      "sample_count": 8,
+      "angle_limits_deg": {
+        "min": 40,
+        "max": 120
+      }
+    },
+    "2": {
+      "features": [
+        "bias",
+        "workspace_u_normalized",
+        "workspace_v_normalized"
+      ],
+      "pan_coefficients_deg": [
+        138.68604134402875,
+        -4.6589980043222186,
+        10.72379991356765
+      ],
+      "tilt_coefficients_deg": [
+        101.22974527424205,
+        8.086731810502135,
+        3.5825675817471634
+      ],
+      "fit_rmse_deg": [
+        1.0429064845517149,
+        1.659690304146727
+      ],
+      "sample_count": 9,
+      "angle_limits_deg": {
+        "min": 10,
+        "max": 170
+      }
+    }
+  },
+  "aimed_center_angles": {
+    "1": [
+      115,
+      65
+    ],
+    "2": [
+      139,
+      102
+    ]
+  },
+  "samples": {
+    "1": [
+      {
+        "spot_id": 1,
+        "pan_deg": 115,
+        "tilt_deg": 65,
+        "pixel_xy": [
+          327,
+          240
+        ],
+        "workspace_uv_m": [
+          0.14657527208328247,
+          0.29492515325546265
+        ],
+        "workspace_uv_normalized": [
+          -0.016937769841621653,
+          0.04095457381199008
+        ]
+      },
+      {
+        "spot_id": 1,
+        "pan_deg": 110,
+        "tilt_deg": 65,
+        "pixel_xy": [
+          357,
+          229
+        ],
+        "workspace_uv_m": [
+          0.021955300122499466,
+          0.416426420211792
+        ],
+        "workspace_uv_normalized": [
+          -0.852748516202942,
+          0.46979998820290403
+        ]
+      },
+      {
+        "spot_id": 1,
+        "pan_deg": 110,
+        "tilt_deg": 57,
+        "pixel_xy": [
+          348,
+          263
+        ],
+        "workspace_uv_m": [
+          0.030099045485258102,
+          0.19900226593017578
+        ],
+        "workspace_uv_normalized": [
+          -0.7981294227885587,
+          -0.29761054073427173
+        ]
+      },
+      {
+        "spot_id": 1,
+        "pan_deg": 115,
+        "tilt_deg": 57,
+        "pixel_xy": [
+          303,
+          239
+        ],
+        "workspace_uv_m": [
+          0.2531459927558899,
+          0.2612757980823517
+        ],
+        "workspace_uv_normalized": [
+          0.6978188793868536,
+          -0.07781267878288578
+        ]
+      },
+      {
+        "spot_id": 1,
+        "pan_deg": 120,
+        "tilt_deg": 57,
+        "pixel_xy": [
+          288,
+          265
+        ],
+        "workspace_uv_m": [
+          0.2728743851184845,
+          0.10097280144691467
+        ],
+        "workspace_uv_normalized": [
+          0.8301347681296163,
+          -0.6436109353964405
+        ]
+      },
+      {
+        "spot_id": 1,
+        "pan_deg": 120,
+        "tilt_deg": 65,
+        "pixel_xy": [
+          328,
+          212
+        ],
+        "workspace_uv_m": [
+          0.18296490609645844,
+          0.4799945652484894
+        ],
+        "workspace_uv_normalized": [
+          0.22712300698104704,
+          0.6941672576415219
+        ]
+      },
+      {
+        "spot_id": 1,
+        "pan_deg": 120,
+        "tilt_deg": 73,
+        "pixel_xy": [
+          359,
+          213
+        ],
+        "workspace_uv_m": [
+          0.028578301891684532,
+          0.5336490273475647
+        ],
+        "workspace_uv_normalized": [
+          -0.808328862075617,
+          0.8835436370752421
+        ]
+      },
+      {
+        "spot_id": 1,
+        "pan_deg": 115,
+        "tilt_deg": 73,
+        "pixel_xy": [
+          361,
+          216
+        ],
+        "workspace_uv_m": [
+          0.015459178946912289,
+          0.5152894854545593
+        ],
+        "workspace_uv_normalized": [
+          -0.8963171978740446,
+          0.8187426226630785
+        ]
+      }
+    ],
+    "2": [
+      {
+        "spot_id": 2,
+        "pan_deg": 139,
+        "tilt_deg": 102,
+        "pixel_xy": [
+          327,
+          243
+        ],
+        "workspace_uv_m": [
+          0.14259456098079681,
+          0.27725479006767273
+        ],
+        "workspace_uv_normalized": [
+          -0.04363590710861076,
+          -0.02141394639800398
+        ]
+      },
+      {
+        "spot_id": 2,
+        "pan_deg": 134,
+        "tilt_deg": 102,
+        "pixel_xy": [
+          310,
+          238
+        ],
+        "workspace_uv_m": [
+          0.22431407868862152,
+          0.27859729528427124
+        ],
+        "workspace_uv_normalized": [
+          0.5044467959524865,
+          -0.016675500286647105
+        ]
+      },
+      {
+        "spot_id": 2,
+        "pan_deg": 134,
+        "tilt_deg": 94,
+        "pixel_xy": [
+          335,
+          278
+        ],
+        "workspace_uv_m": [
+          0.0693596750497818,
+          0.10467752814292908
+        ],
+        "workspace_uv_normalized": [
+          -0.5348132337168234,
+          -0.6305348984549622
+        ]
+      },
+      {
+        "spot_id": 2,
+        "pan_deg": 139,
+        "tilt_deg": 94,
+        "pixel_xy": [
+          345,
+          257
+        ],
+        "workspace_uv_m": [
+          0.04852686822414398,
+          0.22676566243171692
+        ],
+        "workspace_uv_normalized": [
+          -0.6745362937349807,
+          -0.19961810348765396
+        ]
+      },
+      {
+        "spot_id": 2,
+        "pan_deg": 144,
+        "tilt_deg": 94,
+        "pixel_xy": [
+          355,
+          249
+        ],
+        "workspace_uv_m": [
+          0.012382748536765575,
+          0.2879425585269928
+        ],
+        "workspace_uv_normalized": [
+          -0.9169504363251219,
+          0.016309121094770784
+        ]
+      },
+      {
+        "spot_id": 2,
+        "pan_deg": 144,
+        "tilt_deg": 102,
+        "pixel_xy": [
+          339,
+          231
+        ],
+        "workspace_uv_m": [
+          0.10397204756736755,
+          0.37108519673347473
+        ],
+        "workspace_uv_normalized": [
+          -0.3026723300391748,
+          0.3097656424002482
+        ]
+      },
+      {
+        "spot_id": 2,
+        "pan_deg": 144,
+        "tilt_deg": 110,
+        "pixel_xy": [
+          315,
+          200
+        ],
+        "workspace_uv_m": [
+          0.26830416917800903,
+          0.5435130000114441
+        ],
+        "workspace_uv_normalized": [
+          0.7994828947890953,
+          0.9183590719307684
+        ]
+      },
+      {
+        "spot_id": 2,
+        "pan_deg": 139,
+        "tilt_deg": 110,
+        "pixel_xy": [
+          303,
+          220
+        ],
+        "workspace_uv_m": [
+          0.28693217039108276,
+          0.3782769739627838
+        ],
+        "workspace_uv_normalized": [
+          0.9244185961228939,
+          0.335149416276604
+        ]
+      },
+      {
+        "spot_id": 2,
+        "pan_deg": 134,
+        "tilt_deg": 110,
+        "pixel_xy": [
+          296,
+          242
+        ],
+        "workspace_uv_m": [
+          0.27810993790626526,
+          0.23287402093410492
+        ],
+        "workspace_uv_normalized": [
+          0.8652489734557594,
+          -0.17805831568604713
+        ]
+      }
+    ]
+  }
+}

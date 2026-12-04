@@ -19,6 +19,7 @@ from workspace import (
 from test_static_hand_follow import capture_stationary_hand, measure_gripper_after_move
 
 ROOT = Path(__file__).resolve().parent
+SPOT_CALIBRATION_FILE = ROOT / "spot_servo_calibration.json"
 # Keep this pose synchronized with HOME_* in SpotlightController/src/main.cpp.
 HOME = [90, 90, 50, 20, 90, 73]
 AUTO_JOINT_INDICES = (0, 1, 2, 3, 4)
@@ -27,6 +28,7 @@ BASE_MAX_ANGLE = 130
 BASE_CENTER_ANGLE = (BASE_MIN_ANGLE + BASE_MAX_ANGLE) // 2
 BASE_SWING_DEG = (BASE_MAX_ANGLE - BASE_MIN_ANGLE) // 2
 BASE_FOLLOW_DIRECTION = 1
+SPOT_SERVO_LIMITS = {1: (40, 120), 2: (10, 170)}
 
 
 def base_target_for_hand(hand, workspace, swing_deg=BASE_SWING_DEG,
@@ -51,6 +53,108 @@ def base_target_for_hand(hand, workspace, swing_deg=BASE_SWING_DEG,
 
     normalized = np.clip((lateral - center) / half_width, -1.0, 1.0)
     return int(round(BASE_CENTER_ANGLE + direction * swing_deg * normalized))
+
+
+def load_spot_calibrations(workspace):
+    """Load whichever spot models are present and validate their metadata."""
+    if not SPOT_CALIBRATION_FILE.is_file():
+        raise FileNotFoundError(
+            f"Spot calibration not found: {SPOT_CALIBRATION_FILE}"
+        )
+
+    data = json.loads(SPOT_CALIBRATION_FILE.read_text(encoding="utf-8"))
+    if data.get("coordinate_frame") != "base_marker_20_workspace_normalized":
+        raise ValueError("Spot calibration uses an unsupported coordinate frame")
+    if data.get("workspace_file") != "workspace_base.json":
+        raise ValueError("Spot calibration was made for a different workspace file")
+
+    current_hash = hashlib.sha256(
+        (ROOT / "camera_extrinsics.json").read_bytes()
+    ).hexdigest()
+    if data.get("camera_extrinsics_sha256") != current_hash:
+        raise RuntimeError(
+            "Spot calibration and camera extrinsics differ; recalibrate the spots"
+        )
+
+    spot_models = {}
+    centers = {}
+    all_models = data.get("models", {})
+    all_centers = data.get("aimed_center_angles", {})
+    limits_by_spot = data.get("angle_limits_by_spot", {})
+    legacy_limits = data.get("angle_limits_deg", {})
+    for spot_id in (1, 2):
+        model = all_models.get(str(spot_id))
+        if model is None:
+            continue
+        physical_min, physical_max = SPOT_SERVO_LIMITS[spot_id]
+        limits = model.get("angle_limits_deg")
+        if not isinstance(limits, dict):
+            limits = limits_by_spot.get(str(spot_id), legacy_limits)
+        angle_min = int(limits.get("min", physical_min))
+        angle_max = int(limits.get("max", physical_max))
+        if (angle_min < physical_min or angle_max > physical_max
+                or angle_min >= angle_max):
+            raise ValueError(
+                f"Spot {spot_id} calibration limits must stay within "
+                f"{physical_min}–{physical_max} degrees"
+            )
+        pan_coefficients = np.asarray(model.get("pan_coefficients_deg"), dtype=float)
+        tilt_coefficients = np.asarray(model.get("tilt_coefficients_deg"), dtype=float)
+        if (pan_coefficients.shape != (3,) or tilt_coefficients.shape != (3,)
+                or not np.all(np.isfinite(pan_coefficients))
+                or not np.all(np.isfinite(tilt_coefficients))):
+            raise ValueError(f"Spot {spot_id} calibration coefficients are invalid")
+
+        center = all_centers.get(str(spot_id))
+        if (not isinstance(center, list) or len(center) != 2
+                or any(not angle_min <= int(angle) <= angle_max for angle in center)):
+            raise ValueError(
+                f"Spot {spot_id} center angles are missing or outside servo limits"
+            )
+
+        model = dict(model)
+        model["pan_coefficients_deg"] = pan_coefficients
+        model["tilt_coefficients_deg"] = tilt_coefficients
+        model["angle_min"] = angle_min
+        model["angle_max"] = angle_max
+        spot_models[spot_id] = model
+        centers[spot_id] = [int(center[0]), int(center[1])]
+
+    if not spot_models:
+        raise ValueError("Spot calibration does not contain spot 1 or spot 2")
+    return data, spot_models, centers
+
+
+def spot_target_for_hand(hand, workspace, model):
+    """Map the hand's table projection to one spot's pan/tilt angles."""
+    projected, inside = project_hand_to_workspace(hand, workspace)
+    if not inside:
+        return None, None
+
+    origin, _, axis_u, axis_v, corners_2d = workspace_geometry(
+        workspace["corners_base_m"]
+    )
+    local = np.asarray([
+        np.dot(projected - origin, axis_u),
+        np.dot(projected - origin, axis_v),
+    ])
+    lower = np.min(corners_2d, axis=0)
+    upper = np.max(corners_2d, axis=0)
+    span = upper - lower
+    if np.any(span < 1e-6):
+        return None, None
+
+    normalized = 2.0 * (local - lower) / span - 1.0
+    normalized = np.clip(normalized, -1.0, 1.0)
+    features = np.asarray([1.0, normalized[0], normalized[1]])
+    pan = float(features @ model["pan_coefficients_deg"])
+    tilt = float(features @ model["tilt_coefficients_deg"])
+    angle_min, angle_max = model["angle_min"], model["angle_max"]
+    target = [
+        int(round(np.clip(pan, angle_min, angle_max))),
+        int(round(np.clip(tilt, angle_min, angle_max))),
+    ]
+    return target, normalized
 
 
 def smooth_position(current, previous, elapsed_s, time_constant_s):
@@ -215,6 +319,56 @@ def run_auto_follow(cameras, workspace, arduino, args, results):
     base_reference = workspace["base_reference_board_frame"]
     point_in_base_frame([0, 0, 0], base_reference)
     tracking.initialize_hsv_controls()
+
+    spot_data = None
+    spot_models = {}
+    current_spot_angles = {}
+    if not args.no_spot_follow:
+        spot_data, spot_models, current_spot_angles = load_spot_calibrations(workspace)
+        print("Spot hand-follow enabled for:", sorted(spot_models))
+        missing_spots = sorted({1, 2} - set(spot_models))
+        if missing_spots:
+            print(
+                "No calibration for spot(s):", missing_spots,
+                "; those spots will not receive follow commands."
+            )
+        print("Spot center pan/tilt:", current_spot_angles)
+        print(
+            "NOTE: the spot calibration was captured at one robot pose; "
+            "base rotation is not compensated."
+        )
+        for spot_id, model in spot_models.items():
+            fit_rmse = np.asarray(model.get("fit_rmse_deg", [np.nan, np.nan]))
+            print(
+                f"Spot {spot_id} fit RMSE [deg]:",
+                np.round(fit_rmse, 2).tolist(),
+            )
+            samples = spot_data.get("samples", {}).get(str(spot_id), [])
+            if samples:
+                sample_uv = np.asarray(
+                    [sample["workspace_uv_normalized"] for sample in samples],
+                    dtype=float,
+                )
+                u_min, v_min = np.min(sample_uv, axis=0)
+                u_max, v_max = np.max(sample_uv, axis=0)
+                if u_min > -0.5 or u_max < 0.5 or v_min > -0.5 or v_max < 0.5:
+                    print(
+                        f"CALIBRATION WARNING Spot {spot_id}: samples cover "
+                        f"only part of the workspace (u={u_min:.2f}..{u_max:.2f}, "
+                        f"v={v_min:.2f}..{v_max:.2f}); targets outside that "
+                        "area are extrapolated."
+                    )
+        if spot_data.get("source_note"):
+            print("Calibration note:", spot_data["source_note"])
+        if arduino is not None:
+            from validate_robot_kinematics import send_command
+            for spot_id, angles in current_spot_angles.items():
+                command = f"SPOT,{spot_id},{angles[0]},{angles[1]}"
+                print(f"Setting Spot {spot_id} center:", command)
+                send_command(arduino, command, "SPOT_OK")
+    else:
+        print("Spot follow disabled; the arm base alone follows the hand.")
+
     active = arduino is not None
     smoothed_hand = None
     last_valid_time = time.monotonic()
@@ -223,7 +377,7 @@ def run_auto_follow(cameras, workspace, arduino, args, results):
     previous_update_time = last_command_time
     current_angles = [BASE_CENTER_ANGLE, *args.fixed_arm_angles]
     target_motion_active = False
-    print("Base-only follow: shoulder, elbow, and wrist stay fixed.")
+    print("Automatic follow: base rotates; shoulder, elbow, and wrist stay fixed.")
     print("Base sweep:", BASE_CENTER_ANGLE - args.base_swing_deg,
           "to", BASE_CENTER_ANGLE + args.base_swing_deg, "degrees")
     print("Automatic following starts after START when the hand is stable inside the area")
@@ -269,6 +423,8 @@ def run_auto_follow(cameras, workspace, arduino, args, results):
                 smoothed_hand = None
 
         target_angles = None
+        target_spot_angles = {}
+        target_spot_uv = None
         target_invalid_reason = "HAND NOT TRACKED INSIDE AREA"
 
         if inside and smoothed_hand is not None:
@@ -282,6 +438,14 @@ def run_auto_follow(cameras, workspace, arduino, args, results):
                 target_invalid_reason = "HAND OUTSIDE TRACKING WIDTH"
             else:
                 target_angles = [base_target, *args.fixed_arm_angles]
+                for spot_id, model in spot_models.items():
+                    target, normalized_uv = spot_target_for_hand(
+                        smoothed_hand, workspace, model
+                    )
+                    if target is not None:
+                        target_spot_angles[spot_id] = target
+                        if target_spot_uv is None:
+                            target_spot_uv = normalized_uv
 
         image = next((c["last_image"] for c in cameras if c["last_image"] is not None), None)
         if image is not None:
@@ -289,45 +453,44 @@ def run_auto_follow(cameras, workspace, arduino, args, results):
             mode = (
                 ("ACTIVE" if inside else "WAITING FOR HAND") if active else "PAUSED"
             ) if arduino else "PREVIEW"
-            cv2.putText(view, f"HAND-DRIVEN BASE FOLLOW {mode} | a toggle, q quit", (20, 35),
+            spot_label = "+".join(f"SPOT{spot_id}" for spot_id in sorted(spot_models))
+            follow_label = f"BASE + {spot_label}" if spot_models else "BASE"
+            cv2.putText(view, f"HAND-DRIVEN {follow_label} FOLLOW {mode} | a toggle, q quit", (20, 35),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.75, (0, 255, 0) if active else (0, 0, 255), 2)
             status = "HAND INSIDE" if inside else "HAND OUTSIDE / NOT TRACKED"
             cv2.putText(view, status, (20, 70), cv2.FONT_HERSHEY_SIMPLEX, 0.65,
                         (0, 255, 0) if inside else (0, 0, 255), 2)
-           
-                
             if target_angles is not None:
-                cv2.putText(
-                    view,
-                    f"Base target: {target_angles[0]} deg",
-                    (20, 105),
-                    cv2.FONT_HERSHEY_SIMPLEX,
-                    0.65,
-                    (255, 255, 255),
-                    2
-                )
-
+                target_label = f"Base target: {target_angles[0]} deg"
             else:
-
-                cv2.putText(
-                    view,
-                    target_invalid_reason,
-                    (20, 105),
-                    cv2.FONT_HERSHEY_SIMPLEX,
-                    0.65,
-                    (0, 0, 255),
-                    2
+                target_label = target_invalid_reason
+            cv2.putText(view, target_label, (20, 105), cv2.FONT_HERSHEY_SIMPLEX,
+                        0.65, (255, 255, 255) if target_angles is not None else (0, 0, 255), 2)
+            if spot_models:
+                if target_spot_angles:
+                    spot_targets_text = " | ".join(
+                        f"S{spot_id} P{angles[0]} T{angles[1]}"
+                        for spot_id, angles in sorted(target_spot_angles.items())
+                    )
+                    spot_label = f"Spot targets: {spot_targets_text}"
+                else:
+                    spot_label = "Spots: holding last targets"
+                if target_spot_uv is not None:
+                    spot_label += (
+                        f" | table u,v {target_spot_uv[0]:.2f},"
+                        f"{target_spot_uv[1]:.2f}"
+                    )
+                cv2.putText(view, spot_label, (20, 140), cv2.FONT_HERSHEY_SIMPLEX,
+                            0.60, (255, 255, 255), 2)
+            current_label = f"Current base: {current_angles[0]} deg"
+            if current_spot_angles:
+                spot_current_text = " | ".join(
+                    f"S{spot_id} P{angles[0]} T{angles[1]}"
+                    for spot_id, angles in sorted(current_spot_angles.items())
                 )
-                
-            cv2.putText(
-                view,
-                f"Current: {current_angles[:5]}",
-                (20, 140),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.65,
-                (255, 255, 255),
-                2
-            )
+                current_label += f" | {spot_current_text}"
+            cv2.putText(view, current_label, (20, 175), cv2.FONT_HERSHEY_SIMPLEX,
+                        0.60, (255, 255, 255), 2)
 
 
             cv2.imshow("Static hand target", view)
@@ -362,44 +525,85 @@ def run_auto_follow(cameras, workspace, arduino, args, results):
         command_elapsed_s = now - last_command_time
         if command_elapsed_s < args.command_interval:
             continue
-        # Send the mapped base setpoint directly. Rate limiting here made
-        # the physical base lag behind the tracked hand; the firmware moves
-        # only the base and the servo itself controls its travel speed.
         next_angles = target_angles.copy()
-        if next_angles == current_angles:
+        base_changed = next_angles != current_angles
+        changed_spots = [
+            spot_id
+            for spot_id, target in target_spot_angles.items()
+            if spot_id in current_spot_angles
+            and any(
+                abs(angle - current) >= args.spot_deadband_deg
+                for angle, current in zip(target, current_spot_angles[spot_id])
+            )
+        ]
+        if not base_changed and not changed_spots:
             continue
-        
+
         if arduino is None:
-            current_angles = next_angles.copy()
+            if base_changed:
+                current_angles = next_angles.copy()
+            for spot_id in changed_spots:
+                current_spot_angles[spot_id] = target_spot_angles[spot_id].copy()
             last_command_time = time.monotonic()
-
-            print("SIMULATED ANGLES:", current_angles)
-
+            print("SIMULATED targets:", {
+                "base": current_angles[0],
+                "spots": current_spot_angles,
+            })
             continue
+
         from validate_robot_kinematics import send_command
-        # A BASE command is enforced by firmware to move only the turntable.
-        command = f"BASE,{next_angles[0]}"
-        print("Sending target:", command)
-        send_command(arduino, command, "BASE_OK")
-        current_angles = next_angles
-        target_motion_active = True
+        if base_changed:
+            command = f"BASE,{next_angles[0]}"
+            print("Sending target:", command)
+            send_command(arduino, command, "BASE_OK")
+            current_angles = next_angles
+            target_motion_active = True
+        for spot_id in changed_spots:
+            angles = target_spot_angles[spot_id]
+            command = f"SPOT,{spot_id},{angles[0]},{angles[1]}"
+            print("Sending target:", command)
+            send_command(arduino, command, "SPOT_OK")
+            current_spot_angles[spot_id] = angles.copy()
+
         last_command_time = time.monotonic()
-        results.append({"timestamp": time.time(), "hand_base_m": smoothed_hand.tolist(),
-                        "target_angles": target_angles, "commanded_angles": next_angles,
-                        "command_interval_s": command_elapsed_s,
-                        "mode": "base_only_hand_follow"})
-        print("Accepted target angles:", next_angles)
+        results.append({
+            "timestamp": time.time(),
+            "hand_base_m": smoothed_hand.tolist(),
+            "base_target_angles": target_angles,
+            "base_commanded_angles": current_angles.copy(),
+            "spot_target_angles": {
+                str(spot_id): angles for spot_id, angles in target_spot_angles.items()
+            },
+            "spot_commanded_angles": {
+                str(spot_id): angles.copy()
+                for spot_id, angles in current_spot_angles.items()
+            },
+            "spot_table_uv_normalized": (
+                target_spot_uv.tolist() if target_spot_uv is not None else None
+            ),
+            "command_interval_s": command_elapsed_s,
+            "mode": "base_and_spots_hand_follow" if spot_models
+            else "base_only_hand_follow",
+        })
+        print("Accepted targets:", {
+            "base": current_angles[0],
+            "spots": current_spot_angles,
+        })
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true", help="Enable robot movement after START")
     parser.add_argument("--auto", action="store_true",
-                        help="Rotate only the base with the hand; keep the other arm joints fixed")
+                        help="Follow the hand with the base and calibrated spots 1/2; keep arm joints fixed")
+    parser.add_argument("--no-spot-follow", action="store_true",
+                        help="Disable spot tracking and rotate only the robot base")
+    parser.add_argument("--spot-deadband-deg", type=float, default=1.0,
+                        help="Minimum spot pan/tilt change sent to Arduino")
     parser.add_argument("--fixed-arm-angles", nargs=5, type=int,
                         default=[90, 50, 20, 90, 73],
                         metavar=("SHOULDER", "ELBOW", "WRIST_VER", "WRIST_ROT", "GRIPPER"),
-                        help="Fixed pose used during base-only follow")
+                        help="Fixed arm pose used during automatic hand follow")
     parser.add_argument("--base-swing-deg", type=int, default=BASE_SWING_DEG,
                         help="Maximum base rotation from center (default: 45 degrees)")
     parser.add_argument("--base-direction", type=int, choices=(-1, 1), default=BASE_FOLLOW_DIRECTION,
@@ -428,17 +632,29 @@ def main():
         parser.error("--max-joint-change-deg must be positive")
     if args.filter_time_constant <= 0 or args.command_interval <= 0:
         parser.error("Filter time and command interval must be positive")
+    if args.spot_deadband_deg <= 0:
+        parser.error("Spot deadband must be positive")
     for label, angle_range in (("Shoulder", args.shoulder_range), ("Elbow", args.elbow_range)):
         if not (65 <= angle_range[0] < angle_range[1] <= 115):
             parser.error(f"{label} range must increase within the calibrated 65-115 degrees")
 
-    print("\nMODE:", "BASE-ONLY HARDWARE FOLLOW" if args.execute and args.auto
-          else "HARDWARE STEP TEST" if args.execute else "PREVIEW ONLY")
+    follow_mode = (
+        "BASE + SPOTS HARDWARE FOLLOW"
+        if args.auto and args.execute and not args.no_spot_follow
+        else "BASE-ONLY HARDWARE FOLLOW"
+        if args.auto and args.execute
+        else "HARDWARE STEP TEST"
+        if args.execute
+        else "PREVIEW ONLY"
+    )
+    print("\nMODE:", follow_mode if args.execute or not args.auto else "PREVIEW ONLY")
     if args.execute:
-        print("Automatic mode rotates only the base; step mode requires m for each movement." if args.auto
+        print("Automatic mode follows the hand; step mode requires m for each movement." if args.auto
               else "Each arm movement requires a separate m confirmation.")
         if args.auto:
             print("Shoulder, elbow, and wrist remain at the fixed angles.")
+            if not args.no_spot_follow:
+                print("Calibrated spot pan/tilt servos follow the hand.")
     else:
         print("No Arduino commands will be sent.")
 
@@ -446,7 +662,9 @@ def main():
     candidates = []
 
     if args.auto:
-        print("Automatic mode maps hand position across workspace width to base angle")
+        print("Automatic mode maps hand position to base angle")
+        if not args.no_spot_follow:
+            print("Available calibrated spots follow the projected hand position")
 
     else:
         if model_data.get("coordinate_frame") != "base_marker_20":

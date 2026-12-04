@@ -2397,3 +2397,294 @@ events:
         - "/Network/Library/Frameworks"
         - "/System/Library/Frameworks"
 ...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/FindGit.cmake:111 (find_program)"
+      - "/opt/homebrew/share/cmake/Modules/FetchContent.cmake:1889 (find_package)"
+      - "/opt/homebrew/share/cmake/Modules/FetchContent.cmake:1622 (__FetchContent_populateSubbuild)"
+      - "/opt/homebrew/share/cmake/Modules/FetchContent.cmake:2160:EVAL:2 (__FetchContent_doPopulation)"
+      - "/opt/homebrew/share/cmake/Modules/FetchContent.cmake:2160 (cmake_language)"
+      - "/opt/homebrew/share/cmake/Modules/FetchContent.cmake:2401 (__FetchContent_Populate)"
+      - "CMakeLists.txt:63 (FetchContent_MakeAvailable)"
+    mode: "program"
+    variable: "GIT_EXECUTABLE"
+    description: "Git command line client"
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "git"
+    candidate_directories:
+      - "/Users/kathi/miniforge3/bin/"
+      - "/Users/kathi/miniforge3/condabin/"
+      - "/usr/local/texlive/2025/bin/universal-darwin/"
+      - "/opt/homebrew/bin/"
+      - "/opt/homebrew/sbin/"
+      - "/Library/Frameworks/Python.framework/Versions/3.13/bin/"
+      - "/usr/local/bin/"
+      - "/System/Cryptexes/App/usr/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
+      - "/pkg/env/global/bin/"
+      - "/Library/TeX/texbin/"
+      - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/bin/"
+      - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/sbin/"
+      - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/"
+      - "/opt/homebrew/bin/"
+      - "/opt/homebrew/sbin/"
+      - "/opt/homebrew/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/usr/"
+      - "/bin/"
+      - "/sbin/"
+      - "/usr/X11R6/bin/"
+      - "/usr/X11R6/sbin/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/bin/"
+      - "/usr/pkg/sbin/"
+      - "/usr/pkg/"
+      - "/opt/bin/"
+      - "/opt/sbin/"
+      - "/opt/"
+      - "/sw/bin/"
+      - "/sw/sbin/"
+      - "/sw/"
+      - "/opt/local/bin/"
+      - "/opt/local/sbin/"
+      - "/opt/local/"
+      - "/Applications/"
+    searched_directories:
+      - "/Users/kathi/miniforge3/bin/git"
+      - "/Users/kathi/miniforge3/condabin/git"
+      - "/usr/local/texlive/2025/bin/universal-darwin/git"
+      - "/opt/homebrew/bin/git"
+      - "/opt/homebrew/sbin/git"
+      - "/Library/Frameworks/Python.framework/Versions/3.13/bin/git"
+      - "/usr/local/bin/git"
+      - "/System/Cryptexes/App/usr/bin/git"
+    found: "/usr/bin/git"
+    search_context:
+      ENV{PATH}:
+        - "/Users/kathi/miniforge3/bin"
+        - "/Users/kathi/miniforge3/condabin"
+        - "/usr/local/texlive/2025/bin/universal-darwin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/Library/TeX/texbin"
+        - "/opt/homebrew/bin"
+      CMAKE_INSTALL_PREFIX: "/Users/kathi/Uni/Master_Semester_4/Applied_Surgineering/pyorbbecsdk/install"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+        - "/sw"
+        - "/opt/local"
+      CMAKE_SYSTEM_APPBUNDLE_PATH:
+        - "/Applications"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/Users/kathi/Uni/Master_Semester_4/Applied_Surgineering/build/_deps/pybind11-src/tools/FindPythonLibsNew.cmake:78 (find_program)"
+      - "/Users/kathi/Uni/Master_Semester_4/Applied_Surgineering/build/_deps/pybind11-src/tools/pybind11Tools.cmake:50 (find_package)"
+      - "/Users/kathi/Uni/Master_Semester_4/Applied_Surgineering/build/_deps/pybind11-src/tools/pybind11Common.cmake:228 (include)"
+      - "/Users/kathi/Uni/Master_Semester_4/Applied_Surgineering/build/_deps/pybind11-src/CMakeLists.txt:251 (include)"
+    mode: "program"
+    variable: "PYTHON_EXECUTABLE"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "python"
+    candidate_directories:
+      - "/Users/kathi/miniforge3/"
+      - "/Users/kathi/miniforge3/bin/"
+    searched_directories:
+      - "/Users/kathi/miniforge3/python"
+    found: "/Users/kathi/miniforge3/bin/python"
+    search_context:
+      ENV{PATH}:
+        - "/Users/kathi/miniforge3/bin"
+        - "/Users/kathi/miniforge3/condabin"
+        - "/usr/local/texlive/2025/bin/universal-darwin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/Library/TeX/texbin"
+        - "/opt/homebrew/bin"
+      CMAKE_INSTALL_PREFIX: "/Users/kathi/Uni/Master_Semester_4/Applied_Surgineering/pyorbbecsdk/install"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+        - "/sw"
+        - "/opt/local"
+      CMAKE_SYSTEM_APPBUNDLE_PATH:
+        - "/Applications"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/Users/kathi/Uni/Master_Semester_4/Applied_Surgineering/build/_deps/pybind11-src/tools/FindPythonLibsNew.cmake:277 (find_library)"
+      - "/Users/kathi/Uni/Master_Semester_4/Applied_Surgineering/build/_deps/pybind11-src/tools/pybind11Tools.cmake:50 (find_package)"
+      - "/Users/kathi/Uni/Master_Semester_4/Applied_Surgineering/build/_deps/pybind11-src/tools/pybind11Common.cmake:228 (include)"
+      - "/Users/kathi/Uni/Master_Semester_4/Applied_Surgineering/build/_deps/pybind11-src/CMakeLists.txt:251 (include)"
+    mode: "library"
+    variable: "PYTHON_LIBRARY"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "python3.12"
+    candidate_directories:
+      - "/Users/kathi/miniforge3/lib/"
+    found: "/Users/kathi/miniforge3/lib/libpython3.12.dylib"
+    search_context:
+      ENV{PATH}:
+        - "/Users/kathi/miniforge3/bin"
+        - "/Users/kathi/miniforge3/condabin"
+        - "/usr/local/texlive/2025/bin/universal-darwin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/Library/Frameworks/Python.framework/Versions/3.13/bin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/Library/TeX/texbin"
+        - "/opt/homebrew/bin"
+      CMAKE_INSTALL_PREFIX: "/Users/kathi/Uni/Master_Semester_4/Applied_Surgineering/pyorbbecsdk/install"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+        - "/sw"
+        - "/opt/local"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "/usr/lib/X11"
+      CMAKE_SYSTEM_FRAMEWORK_PATH:
+        - "~/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Network/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/Library/Frameworks"
+        - "/Library/Frameworks"
+        - "/Network/Library/Frameworks"
+        - "/System/Library/Frameworks"
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake:84 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/opt/homebrew/share/cmake/Modules/CheckCXXCompilerFlag.cmake:103 (cmake_check_compiler_flag)"
+      - "/Users/kathi/Uni/Master_Semester_4/Applied_Surgineering/build/_deps/pybind11-src/tools/pybind11Common.cmake:323 (check_cxx_compiler_flag)"
+      - "/Users/kathi/Uni/Master_Semester_4/Applied_Surgineering/build/_deps/pybind11-src/tools/pybind11Common.cmake:363 (_pybind11_return_if_cxx_and_linker_flags_work)"
+      - "/Users/kathi/Uni/Master_Semester_4/Applied_Surgineering/build/_deps/pybind11-src/tools/pybind11Common.cmake:435 (_pybind11_generate_lto)"
+      - "/Users/kathi/Uni/Master_Semester_4/Applied_Surgineering/build/_deps/pybind11-src/CMakeLists.txt:251 (include)"
+    checks:
+      - "Performing Test HAS_FLTO_THIN"
+    directories:
+      source: "/Users/kathi/Uni/Master_Semester_4/Applied_Surgineering/build/CMakeFiles/CMakeScratch/TryCompile-D0Bkfi"
+      binary: "/Users/kathi/Uni/Master_Semester_4/Applied_Surgineering/build/CMakeFiles/CMakeScratch/TryCompile-D0Bkfi"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: " -fPIC -O3"
+      CMAKE_CXX_FLAGS_DEBUG: "-g  -fPIC -g -fPIC -g"
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: ""
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: ""
+      CMAKE_OSX_SYSROOT: ""
+    buildResult:
+      variable: "HAS_FLTO_THIN"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/kathi/Uni/Master_Semester_4/Applied_Surgineering/build/CMakeFiles/CMakeScratch/TryCompile-D0Bkfi'
+        
+        Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_1347a/fast
+        /Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_1347a.dir/build.make CMakeFiles/cmTC_1347a.dir/build
+        Building CXX object CMakeFiles/cmTC_1347a.dir/src.cxx.o
+        /usr/bin/clang++ -DHAS_FLTO_THIN  -fPIC -O3  -arch arm64   -flto -MD -MT CMakeFiles/cmTC_1347a.dir/src.cxx.o -MF CMakeFiles/cmTC_1347a.dir/src.cxx.o.d -o CMakeFiles/cmTC_1347a.dir/src.cxx.o -c /Users/kathi/Uni/Master_Semester_4/Applied_Surgineering/build/CMakeFiles/CMakeScratch/TryCompile-D0Bkfi/src.cxx
+        Linking CXX executable cmTC_1347a
+        /opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_1347a.dir/link.txt --verbose=1
+        /usr/bin/clang++  -fPIC -O3  -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/cmTC_1347a.dir/src.cxx.o -o cmTC_1347a  -flto
+        
+      exitCode: 0
+...

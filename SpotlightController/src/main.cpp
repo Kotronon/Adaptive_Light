@@ -35,7 +35,6 @@ int targetWristVer = HOME_WRIST_VER;
 int targetWristRot = HOME_WRIST_ROT;
 int targetGripper = HOME_GRIPPER;
 
-#include <Servo.h>
 
 Servo spot1Pan;
 Servo spot1Tilt;
@@ -43,9 +42,9 @@ Servo spot2Pan;
 Servo spot2Tilt;
 
 void setupSpots() {
+    // Arduino Uno AVR uses numeric pin IDs; D2/D4/etc. aliases are undefined.
     spot1Pan.attach(2);
     spot1Tilt.attach(4);
-
     spot2Pan.attach(7);
     spot2Tilt.attach(8);
 

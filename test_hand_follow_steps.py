@@ -89,6 +89,42 @@ def rate_limit_angles(target_angles, current_angles, elapsed_s,
     return result.tolist()
 
 
+def wait_for_arduino_ping(arduino, timeout_s=30.0):
+    """Wait through Braccio startup and retry the harmless PING command."""
+    deadline = time.monotonic() + timeout_s
+    next_ping_time = time.monotonic()
+    last_lines = []
+
+    while time.monotonic() < deadline:
+        now = time.monotonic()
+        if now >= next_ping_time:
+            arduino.write(b"PING\n")
+            arduino.flush()
+            next_ping_time = now + 1.0
+
+        while arduino.in_waiting:
+            line = arduino.readline().decode(
+                "utf-8", errors="replace"
+            ).strip()
+            if not line:
+                continue
+
+            print("Arduino startup:" if line == "READY" else "Arduino:", line)
+            last_lines.append(line)
+            last_lines = last_lines[-5:]
+            if line == "PONG":
+                return
+            if line == "READY":
+                # The first PING may arrive while Braccio.begin() is still
+                # running. Retry as soon as setup has completed.
+                next_ping_time = time.monotonic()
+
+        time.sleep(0.01)
+
+    detail = f"; last Arduino lines: {last_lines}" if last_lines else ""
+    raise TimeoutError(f"No PONG after waiting for Arduino startup{detail}")
+
+
 def load_candidates(workspace):
     source = ROOT / model_data["input"]
     source_bytes = source.read_bytes()
@@ -196,17 +232,34 @@ def run_auto_follow(cameras, workspace, arduino, args, results):
     while True:
         for camera in cameras:
             tracking.process_camera(camera)
-        valid = [camera for camera in cameras if camera["display_valid"]]
-        board = tracking.fuse_world_positions(valid)
+        now = time.monotonic()
+        fresh = [
+            camera for camera in cameras
+            if camera["display_valid"] and camera["world_position"] is not None
+        ]
+        valid = fresh
+        if not valid:
+            # Brief detector/frame dropouts should not stop the base between
+            # adjacent camera updates. Use only the most recent cached point.
+            recent = [
+                camera for camera in cameras
+                if camera["world_position"] is not None
+                and camera["last_valid_position_time"] is not None
+                and now - camera["last_valid_position_time"] <= 0.25
+            ]
+            if recent:
+                valid = [max(recent, key=lambda camera: camera["last_valid_position_time"])]
+        fresh_available = bool(fresh)
+        board = tracking.fuse_world_positions(valid, previous_position=smoothed_hand)
         hand = point_in_base_frame(board, base_reference) if board is not None else None
         inside = hand is not None and project_hand_to_workspace(hand, workspace)[1]
-        now = time.monotonic()
         elapsed_s = max(0.0, now - previous_update_time)
         previous_update_time = now
         if inside:
             if tracking_since is None:
                 tracking_since = now
-            last_valid_time = now
+            if fresh_available:
+                last_valid_time = now
             smoothed_hand = smooth_position(
                 hand, smoothed_hand, elapsed_s, args.filter_time_constant
             )
@@ -423,9 +476,8 @@ def main():
 
             if input("Type START to enable supervised movement: ").strip() != "START":
                 return
-            # Opening an Uno serial port with DTR high resets it. Set DTR/RTS
-            # low before opening so Braccio.begin() does not re-home the arm
-            # and disturb the fixed downward-facing pose.
+            # Keep DTR/RTS low to avoid resetting the Uno while opening serial;
+            # a reset interrupts servo pulses and can let the arm sag.
             arduino = serial.Serial()
             arduino.port = args.port
             arduino.baudrate = 115200
@@ -433,8 +485,7 @@ def main():
             arduino.dtr = False
             arduino.rts = False
             arduino.open()
-            time.sleep(3)
-            send_command(arduino, "PING", "PONG")
+            wait_for_arduino_ping(arduino)
             if args.auto:
                 send_command(arduino, f"BASE,{BASE_CENTER_ANGLE}", "BASE_OK")
             else:

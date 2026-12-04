@@ -166,6 +166,7 @@ def initialize_cameras():
             "last_palm": None,
             "missed_hand_frames": 0,
             "position_missed_frames": 0,
+            "last_valid_position_time": None,
             "preferred_side": "left" if i == 0 else "right",
             "last_frame_time": time.monotonic(),
             "fps": 0.0,
@@ -870,6 +871,7 @@ def process_camera(camera):
 
             valid_tracking = True
             status = "TRACKING"
+            camera["last_valid_position_time"] = time.monotonic()
 
             x, y, z = camera["smoothed_position"]
 

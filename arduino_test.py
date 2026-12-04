@@ -136,5 +136,17 @@ def main():
                 print("Could not confirm STOP:", error)
 
 
+def move_spot(arduino, spot_id, pan, tilt):
+    command = f"SPOT,{spot_id},{pan},{tilt}\n"
+    arduino.write(command.encode())
+    return arduino.readline().decode().strip()
+
+
+
+
 if __name__ == "__main__":
     main()
+    # with open_without_reset() as arduino:
+    #     print(move_spot(arduino, 1, 90, 90))
+    #     print(move_spot(arduino, 1, 95, 90))
+    #     print(move_spot(arduino, 2, 90, 95))

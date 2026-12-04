@@ -1,7 +1,6 @@
 """Supervised Braccio test with manual poses or hand-driven calibrated poses."""
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import math
@@ -188,7 +187,6 @@ def run_auto_follow(cameras, workspace, arduino, args, results):
     previous_update_time = last_command_time
     current_angles = [BASE_CENTER_ANGLE, *args.fixed_arm_angles]
     target_motion_active = False
-    camera_executor = ThreadPoolExecutor(max_workers=len(cameras))
     print("Base-only follow: shoulder, elbow, and wrist stay fixed.")
     print("Base sweep:", BASE_CENTER_ANGLE - args.base_swing_deg,
           "to", BASE_CENTER_ANGLE + args.base_swing_deg, "degrees")
@@ -196,14 +194,8 @@ def run_auto_follow(cameras, workspace, arduino, args, results):
     print("Camera window: a = pause/resume, q = quit")
 
     while True:
-        # Camera waits and hand inference run concurrently; sequential waits
-        # made the hand target update in irregular bursts with two cameras.
-        frame_jobs = [
-            camera_executor.submit(tracking.process_camera, camera)
-            for camera in cameras
-        ]
-        for job in frame_jobs:
-            job.result()
+        for camera in cameras:
+            tracking.process_camera(camera)
         valid = [camera for camera in cameras if camera["display_valid"]]
         board = tracking.fuse_world_positions(valid)
         hand = point_in_base_frame(board, base_reference) if board is not None else None
@@ -284,23 +276,11 @@ def run_auto_follow(cameras, workspace, arduino, args, results):
                 2
             )
 
-            camera_fps = [camera["fps"] for camera in cameras if camera["fps"] > 0]
-            if camera_fps:
-                cv2.putText(
-                    view,
-                    f"Tracking FPS: {min(camera_fps):.1f}",
-                    (20, 175),
-                    cv2.FONT_HERSHEY_SIMPLEX,
-                    0.55,
-                    (255, 255, 255),
-                    2,
-                )
 
             cv2.imshow("Static hand target", view)
 
         key = cv2.waitKey(1) & 0xFF
         if key in (ord("q"), 27):
-            camera_executor.shutdown(wait=True)
             return
         if key == ord("a") and arduino is not None:
             active = not active

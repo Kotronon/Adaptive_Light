@@ -1,0 +1,141 @@
+{
+  "coordinate_frame": "base_marker_20",
+  "model_sha256": "31120b479d51eea236509f6ff4ee443ff580b458b613b6efaccaa7078b220d85",
+  "steps": [
+    {
+      "timestamp": 1796307651.653014,
+      "hand_base_m": [
+        -0.1188117205508797,
+        -0.4075794082810854,
+        -0.0816869940593507
+      ],
+      "target_angles": [
+        75,
+        75,
+        75,
+        75,
+        90,
+        73
+      ],
+      "commanded_angles": [
+        87,
+        87,
+        87,
+        87,
+        90,
+        73
+      ],
+      "hand_gap_mm": 484.61869892989967,
+      "command_interval_s": 1.8107777919940418,
+      "mode": "hand_driven_shoulder_elbow_wrist"
+    },
+    {
+      "timestamp": 1796307651.8536708,
+      "hand_base_m": [
+        -0.11612264031629273,
+        -0.4082452074871204,
+        -0.0657407400821404
+      ],
+      "target_angles": [
+        75,
+        75,
+        75,
+        75,
+        90,
+        73
+      ],
+      "commanded_angles": [
+        84,
+        84,
+        84,
+        84,
+        90,
+        73
+      ],
+      "hand_gap_mm": 470.3294520108976,
+      "command_interval_s": 0.18037695800012443,
+      "mode": "hand_driven_shoulder_elbow_wrist"
+    },
+    {
+      "timestamp": 1796307652.050383,
+      "hand_base_m": [
+        -0.1151414307808427,
+        -0.40897185331240654,
+        -0.06042204974430396
+      ],
+      "target_angles": [
+        75,
+        75,
+        75,
+        75,
+        90,
+        73
+      ],
+      "commanded_angles": [
+        81,
+        81,
+        81,
+        81,
+        90,
+        73
+      ],
+      "hand_gap_mm": 465.75633132535177,
+      "command_interval_s": 0.17969720899418462,
+      "mode": "hand_driven_shoulder_elbow_wrist"
+    },
+    {
+      "timestamp": 1796307652.251028,
+      "hand_base_m": [
+        -0.11434721070196872,
+        -0.4104232004281643,
+        -0.05885231631242473
+      ],
+      "target_angles": [
+        75,
+        75,
+        75,
+        75,
+        90,
+        73
+      ],
+      "commanded_angles": [
+        78,
+        78,
+        78,
+        78,
+        90,
+        73
+      ],
+      "hand_gap_mm": 464.709241582433,
+      "command_interval_s": 0.18310529200243764,
+      "mode": "hand_driven_shoulder_elbow_wrist"
+    },
+    {
+      "timestamp": 1796307652.4517388,
+      "hand_base_m": [
+        -0.11245295513345867,
+        -0.4100797632854581,
+        -0.057980871880137216
+      ],
+      "target_angles": [
+        75,
+        75,
+        75,
+        75,
+        90,
+        73
+      ],
+      "commanded_angles": [
+        75,
+        75,
+        75,
+        75,
+        90,
+        73
+      ],
+      "hand_gap_mm": 463.14246269020407,
+      "command_interval_s": 0.18285454199940432,
+      "mode": "hand_driven_shoulder_elbow_wrist"
+    }
+  ]
+}

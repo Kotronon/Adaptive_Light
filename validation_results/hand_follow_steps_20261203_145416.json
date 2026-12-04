@@ -1,0 +1,33 @@
+{
+  "coordinate_frame": "base_marker_20",
+  "model_sha256": "31120b479d51eea236509f6ff4ee443ff580b458b613b6efaccaa7078b220d85",
+  "steps": [
+    {
+      "timestamp": 1796306032.227547,
+      "hand_base_m": [
+        -0.1224816452382336,
+        -0.40831007108124207,
+        -0.0636242261213294
+      ],
+      "plan": {
+        "pose_index": 5,
+        "servo_angles": [
+          75,
+          75,
+          75,
+          75,
+          90,
+          73
+        ],
+        "predicted_gripper_base_m": [
+          0.05746215791027197,
+          -0.22732404687447277,
+          0.3321859427327804
+        ],
+        "predicted_hand_distance_mm": 470.95796311140157,
+        "max_joint_change_deg": 15
+      },
+      "mode": "automatic_command"
+    }
+  ]
+}

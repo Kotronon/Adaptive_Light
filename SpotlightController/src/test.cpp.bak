@@ -1,0 +1,57 @@
+#include <Arduino.h>
+#include <Servo.h>
+
+Servo testServo;
+
+const int pins[6] = {11, 10, 9, 6, 5, 3};
+
+void setup() {
+    Serial.begin(115200);
+
+    pinMode(12, OUTPUT);
+    digitalWrite(12, HIGH);
+
+    Serial.println("Servo test ready");
+    Serial.println("Press 1-6");
+}
+
+void loop() {
+    if (!Serial.available()) {
+        return;
+    }
+
+    char key = Serial.read();
+
+    if (key >= '1' && key <= '6') {
+        int index = key - '1';
+        int pin = pins[index];
+
+        int center = (index == 5) ? 40 : 90;
+
+        Serial.print("Testing motor ");
+        Serial.print(index + 1);
+        Serial.print(" | Pin ");
+        Serial.println(pin);
+
+        testServo.write(center);
+        testServo.attach(pin);
+
+        delay(1000);
+
+        testServo.write(center + 10);
+        delay(1500);
+
+        testServo.write(center);
+        delay(1500);
+
+        testServo.write(center - 10);
+        delay(1500);
+
+        testServo.write(center);
+        delay(1500);
+
+        testServo.detach();
+
+        Serial.println("TEST_DONE");
+    }
+}

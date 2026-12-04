@@ -1,0 +1,2 @@
+name,type,pose_index,repetition,servo_angles,predicted_position_m,measured_position_m,error_mm,measurement_std_mm,num_measurements,valid
+POSE_30,repeat,30,1,"[120, 65, 105, 75, 105, 73]","[0.20690367311258726, 0.0214196062854662, -0.29983912471354524]","[0.18238423170474125, -0.017993317535867383, -0.36593210675647064]",80.76424856596822,9.323242046557615,30,True

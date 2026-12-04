@@ -1,0 +1,240 @@
+{
+  "coordinate_frame": "base_marker_20",
+  "model_sha256": "31120b479d51eea236509f6ff4ee443ff580b458b613b6efaccaa7078b220d85",
+  "steps": [
+    {
+      "timestamp": 1796378619.2450361,
+      "hand_base_m": [
+        -0.16314484986573166,
+        -0.468487090490724,
+        0.0029668640776388273
+      ],
+      "target_angles": [
+        101,
+        90,
+        50,
+        20,
+        90,
+        73
+      ],
+      "commanded_angles": [
+        93,
+        90,
+        50,
+        20,
+        90,
+        73
+      ],
+      "command_interval_s": 4.587860917003127,
+      "mode": "base_only_hand_follow"
+    },
+    {
+      "timestamp": 1796378619.4416268,
+      "hand_base_m": [
+        -0.16042811878322213,
+        -0.465215135686303,
+        0.008215475743235622
+      ],
+      "target_angles": [
+        101,
+        90,
+        50,
+        20,
+        90,
+        73
+      ],
+      "commanded_angles": [
+        96,
+        90,
+        50,
+        20,
+        90,
+        73
+      ],
+      "command_interval_s": 0.182090458998573,
+      "mode": "base_only_hand_follow"
+    },
+    {
+      "timestamp": 1796378619.642333,
+      "hand_base_m": [
+        -0.1543469291053572,
+        -0.46407222617729765,
+        0.011579312780621019
+      ],
+      "target_angles": [
+        100,
+        90,
+        50,
+        20,
+        90,
+        73
+      ],
+      "commanded_angles": [
+        99,
+        90,
+        50,
+        20,
+        90,
+        73
+      ],
+      "command_interval_s": 0.18543462500383612,
+      "mode": "base_only_hand_follow"
+    },
+    {
+      "timestamp": 1796378620.440962,
+      "hand_base_m": [
+        -0.1426776087197141,
+        -0.4369882567626019,
+        -0.08971818609311046
+      ],
+      "target_angles": [
+        97,
+        90,
+        50,
+        20,
+        90,
+        73
+      ],
+      "commanded_angles": [
+        97,
+        90,
+        50,
+        20,
+        90,
+        73
+      ],
+      "command_interval_s": 0.7802027910074685,
+      "mode": "base_only_hand_follow"
+    },
+    {
+      "timestamp": 1796378621.243808,
+      "hand_base_m": [
+        -0.1397577133777484,
+        -0.4171703077802059,
+        -0.197420674567946
+      ],
+      "target_angles": [
+        95,
+        90,
+        50,
+        20,
+        90,
+        73
+      ],
+      "commanded_angles": [
+        95,
+        90,
+        50,
+        20,
+        90,
+        73
+      ],
+      "command_interval_s": 0.7855266249971464,
+      "mode": "base_only_hand_follow"
+    },
+    {
+      "timestamp": 1796378622.513587,
+      "hand_base_m": [
+        -0.16329683972723152,
+        -0.42434321262961555,
+        -0.08424763560612213
+      ],
+      "target_angles": [
+        97,
+        90,
+        50,
+        20,
+        90,
+        73
+      ],
+      "commanded_angles": [
+        97,
+        90,
+        50,
+        20,
+        90,
+        73
+      ],
+      "command_interval_s": 1.252817958011292,
+      "mode": "base_only_hand_follow"
+    },
+    {
+      "timestamp": 1796378627.383693,
+      "hand_base_m": [
+        -0.18398016886151997,
+        -0.44437549717517194,
+        0.08053640496225913
+      ],
+      "target_angles": [
+        99,
+        90,
+        50,
+        20,
+        90,
+        73
+      ],
+      "commanded_angles": [
+        99,
+        90,
+        50,
+        20,
+        90,
+        73
+      ],
+      "command_interval_s": 4.854562417007401,
+      "mode": "base_only_hand_follow"
+    },
+    {
+      "timestamp": 1796378627.920247,
+      "hand_base_m": [
+        -0.171791148705658,
+        -0.42994115290136947,
+        0.03384666016144047
+      ],
+      "target_angles": [
+        97,
+        90,
+        50,
+        20,
+        90,
+        73
+      ],
+      "commanded_angles": [
+        97,
+        90,
+        50,
+        20,
+        90,
+        73
+      ],
+      "command_interval_s": 0.5190639170032227,
+      "mode": "base_only_hand_follow"
+    },
+    {
+      "timestamp": 1796378628.31757,
+      "hand_base_m": [
+        -0.14922688003809131,
+        -0.4150905246684294,
+        -0.11082142356904504
+      ],
+      "target_angles": [
+        95,
+        90,
+        50,
+        20,
+        90,
+        73
+      ],
+      "commanded_angles": [
+        95,
+        90,
+        50,
+        20,
+        90,
+        73
+      ],
+      "command_interval_s": 0.3820720420044381,
+      "mode": "base_only_hand_follow"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "coordinate_frame": "base_marker_20",
+  "model_sha256": "31120b479d51eea236509f6ff4ee443ff580b458b613b6efaccaa7078b220d85",
+  "steps": [
+    {
+      "hand_base_m": [
+        -0.10984237608593383,
+        -0.4051414549523005,
+        -0.08771781740559878
+      ],
+      "hand_std_mm": 1.2611025534725462,
+      "plan": {
+        "pose_index": 5,
+        "servo_angles": [
+          75,
+          75,
+          75,
+          75,
+          90,
+          73
+        ],
+        "predicted_gripper_base_m": [
+          0.05746215791027197,
+          -0.22732404687447277,
+          0.3321859427327804
+        ],
+        "predicted_hand_distance_mm": 485.7252366199987,
+        "max_joint_change_deg": 15
+      },
+      "measured_gripper_base_m": [
+        -0.2970466137443525,
+        -0.19666825557001982,
+        -0.06199741850349729
+      ],
+      "marker_std_mm": 13.448952791169413,
+      "gripper_prediction_error_mm": 531.0336797191893,
+      "measured_hand_distance_mm": 281.3681580734342
+    }
+  ]
+}

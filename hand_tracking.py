@@ -20,6 +20,7 @@ import cv2
 import numpy as np
 import time
 import json
+import threading
 from pathlib import Path
 
 from pyorbbecsdk import (
@@ -72,6 +73,7 @@ ALPHA = 0.3
 PRINT_INTERVAL = 0.2
 
 KERNEL = np.ones((3, 3), np.uint8)
+HSV_CONTROL_LOCK = threading.Lock()
 
 
 # ============================================================
@@ -290,10 +292,11 @@ def get_hsv_settings():
         "H max", "S max", "V max"
     ]
 
-    values = [
-        cv2.getTrackbarPos(name, HSV_WINDOW)
-        for name in names
-    ]
+    with HSV_CONTROL_LOCK:
+        values = [
+            cv2.getTrackbarPos(name, HSV_WINDOW)
+            for name in names
+        ]
 
     lower = np.array(values[:3], dtype=np.uint8)
     upper = np.array(values[3:], dtype=np.uint8)

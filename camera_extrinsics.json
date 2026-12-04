@@ -9,37 +9,37 @@
   "cameras": {
     "Camera 1": {
       "rotation": [
-        -0.7400972418163058,
-        -0.5272735217032094,
-        -1.2398789970806907
+        -0.7011157971257301,
+        0.7145475257918337,
+        1.7681871794063464
       ],
       "translation": [
-        -0.0795396590973753,
-        0.4339009660056337,
-        0.9215362687921242
+        0.2601457475363048,
+        0.04315862868973357,
+        1.6090399731002318
       ],
       "dictionary": "DICT_4X4_50",
       "legacy_pattern": true,
-      "detected_markers": 9,
-      "detected_corners": 9,
-      "reprojection_error_px": 0.2196420282125473
+      "detected_markers": 10,
+      "detected_corners": 8,
+      "reprojection_error_px": 0.2645319700241089
     },
     "Camera 2": {
       "rotation": [
-        -0.847332057598235,
-        0.5933756356913931,
-        1.033815975719427
+        -0.6685354200498209,
+        -0.6445116450347957,
+        -1.6312426084407394
       ],
       "translation": [
-        -0.1218057692333414,
-        0.18414461347631708,
-        1.5013303997279603
+        0.017625814469504095,
+        0.4881656971617035,
+        0.9654780371531426
       ],
       "dictionary": "DICT_4X4_50",
       "legacy_pattern": true,
-      "detected_markers": 8,
-      "detected_corners": 8,
-      "reprojection_error_px": 0.11902852356433868
+      "detected_markers": 13,
+      "detected_corners": 15,
+      "reprojection_error_px": 0.20579510927200317
     }
   }
 }

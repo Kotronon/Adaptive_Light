@@ -1,0 +1,58 @@
+{
+  "coordinate_frame": "base_marker_20",
+  "model_sha256": "31120b479d51eea236509f6ff4ee443ff580b458b613b6efaccaa7078b220d85",
+  "steps": [
+    {
+      "timestamp": 1796378102.635031,
+      "hand_base_m": [
+        -0.12010828120399034,
+        -0.42875485163349414,
+        -0.17553668367477818
+      ],
+      "target_angles": [
+        96,
+        90,
+        90,
+        90,
+        90,
+        73
+      ],
+      "commanded_angles": [
+        93,
+        90,
+        90,
+        90,
+        90,
+        73
+      ],
+      "command_interval_s": 0.8020022080017952,
+      "mode": "base_only_hand_follow"
+    },
+    {
+      "timestamp": 1796378102.798841,
+      "hand_base_m": [
+        -0.11882853144878285,
+        -0.4283664323492299,
+        -0.17614545506387125
+      ],
+      "target_angles": [
+        96,
+        90,
+        90,
+        90,
+        90,
+        73
+      ],
+      "commanded_angles": [
+        95,
+        90,
+        90,
+        90,
+        90,
+        73
+      ],
+      "command_interval_s": 0.14364641599240713,
+      "mode": "base_only_hand_follow"
+    }
+  ]
+}

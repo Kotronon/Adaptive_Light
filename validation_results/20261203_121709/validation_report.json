@@ -1,0 +1,66 @@
+{
+  "model": "arm_kinematics_v2.json",
+  "total_measurements": 1,
+  "invalid_measurements": 1,
+  "overall": null,
+  "independent": null,
+  "per_pose": {
+    "POSE_30": {
+      "valid_repetitions": 0,
+      "total_repetitions": 1
+    }
+  },
+  "measurements": [
+    {
+      "name": "POSE_30",
+      "type": "repeat",
+      "pose_index": 30,
+      "servo_angles": [
+        120,
+        65,
+        105,
+        75,
+        105,
+        73
+      ],
+      "repetition": 1,
+      "predicted_position_m": [
+        0.20690367311258726,
+        0.0214196062854662,
+        -0.29983912471354524
+      ],
+      "measured_position_m": [
+        0.11901128505528975,
+        0.002115946086048019,
+        -0.30598873696210827
+      ],
+      "difference_mm": [
+        87.8923880572975,
+        19.30366019941818,
+        6.14961224856303
+      ],
+      "error_mm": 90.19712249466082,
+      "measurement_std_mm": 17.475060197681188,
+      "num_measurements": 30,
+      "rotation": [
+        [
+          -0.45235874595225684,
+          0.8239883541416884,
+          0.3411960685579081
+        ],
+        [
+          0.48049034094377047,
+          0.5474785647515712,
+          -0.6851249910762984
+        ],
+        [
+          -0.7513325476912607,
+          -0.14598086647376243,
+          -0.6435751622019987
+        ]
+      ],
+      "valid": false
+    }
+  ],
+  "inverse_kinematics_safe": false
+}

@@ -1,0 +1,80 @@
+{
+  "model": "arm_kinematics_v2.json",
+  "total_measurements": 1,
+  "invalid_measurements": 0,
+  "overall": {
+    "count": 1,
+    "mean_error_mm": 80.76424856596822,
+    "median_error_mm": 80.76424856596822,
+    "rmse_mm": 80.76424856596822,
+    "p90_error_mm": 80.76424856596822,
+    "max_error_mm": 80.76424856596822
+  },
+  "independent": null,
+  "per_pose": {
+    "POSE_30": {
+      "count": 1,
+      "mean_error_mm": 80.76424856596822,
+      "median_error_mm": 80.76424856596822,
+      "rmse_mm": 80.76424856596822,
+      "p90_error_mm": 80.76424856596822,
+      "max_error_mm": 80.76424856596822,
+      "valid_repetitions": 1,
+      "total_repetitions": 1,
+      "repeatability_mm": null
+    }
+  },
+  "measurements": [
+    {
+      "name": "POSE_30",
+      "type": "repeat",
+      "pose_index": 30,
+      "servo_angles": [
+        120,
+        65,
+        105,
+        75,
+        105,
+        73
+      ],
+      "repetition": 1,
+      "predicted_position_m": [
+        0.20690367311258726,
+        0.0214196062854662,
+        -0.29983912471354524
+      ],
+      "measured_position_m": [
+        0.18238423170474125,
+        -0.017993317535867383,
+        -0.36593210675647064
+      ],
+      "difference_mm": [
+        24.51944140784601,
+        39.412923821333585,
+        66.09298204292541
+      ],
+      "error_mm": 80.76424856596822,
+      "measurement_std_mm": 9.323242046557615,
+      "num_measurements": 30,
+      "rotation": [
+        [
+          -0.6204569035655412,
+          0.3468863770350663,
+          0.7033513149524534
+        ],
+        [
+          0.48661101353130926,
+          0.8736172870255786,
+          -0.0015991623120180946
+        ],
+        [
+          -0.6150145952153431,
+          0.3412662849411794,
+          -0.7108406083184562
+        ]
+      ],
+      "valid": true
+    }
+  ],
+  "inverse_kinematics_safe": false
+}

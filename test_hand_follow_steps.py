@@ -1,0 +1,557 @@
+"""Supervised Braccio test with manual poses or hand-driven calibrated poses."""
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import json
+import math
+import time
+from pathlib import Path
+
+import numpy as np
+
+from robot_kinematics import forward_kinematics, data as model_data
+from marker_base_frame import point_in_base_frame
+from workspace import (
+    load_workspace,
+    project_hand_to_workspace,
+    workspace_geometry,
+)
+from test_static_hand_follow import capture_stationary_hand, measure_gripper_after_move
+
+ROOT = Path(__file__).resolve().parent
+# Keep this pose synchronized with HOME_* in SpotlightController/src/main.cpp.
+HOME = [90, 90, 50, 20, 90, 73]
+AUTO_JOINT_INDICES = (0, 1, 2, 3, 4)
+BASE_MIN_ANGLE = 40
+BASE_MAX_ANGLE = 130
+BASE_CENTER_ANGLE = (BASE_MIN_ANGLE + BASE_MAX_ANGLE) // 2
+BASE_SWING_DEG = (BASE_MAX_ANGLE - BASE_MIN_ANGLE) // 2
+BASE_FOLLOW_DIRECTION = 1
+
+
+def base_target_for_hand(hand, workspace, swing_deg=BASE_SWING_DEG,
+                         direction=BASE_FOLLOW_DIRECTION):
+    """Map hand position across the table's left-right axis to base yaw."""
+    origin, _, _, axis_v, corners_2d = workspace_geometry(
+        workspace["corners_base_m"]
+    )
+    projected, inside = project_hand_to_workspace(hand, workspace)
+    if not inside:
+        return None
+
+    # In this workspace definition axis_u follows the short/depth direction;
+    # the user's left-right hand motion follows axis_v.
+    lateral = float(np.dot(projected - origin, axis_v))
+    lower = float(np.min(corners_2d[:, 1]))
+    upper = float(np.max(corners_2d[:, 1]))
+    center = (lower + upper) / 2.0
+    half_width = (upper - lower) / 2.0
+    if half_width <= 1e-6:
+        return None
+
+    normalized = np.clip((lateral - center) / half_width, -1.0, 1.0)
+    return int(round(BASE_CENTER_ANGLE + direction * swing_deg * normalized))
+
+
+def smooth_position(current, previous, elapsed_s, time_constant_s):
+    position = np.asarray(current, dtype=float)
+    if position.shape != (3,) or not np.all(np.isfinite(position)):
+        raise ValueError("Position must be a finite XYZ vector")
+    if time_constant_s <= 0 or elapsed_s < 0:
+        raise ValueError("Filter time values must be positive")
+    if previous is None:
+        return position.copy()
+
+    previous_position = np.asarray(previous, dtype=float)
+    if previous_position.shape != (3,) or not np.all(np.isfinite(previous_position)):
+        raise ValueError("Previous position must be a finite XYZ vector")
+    alpha = -math.expm1(-elapsed_s / time_constant_s)
+    return previous_position + alpha * (position - previous_position)
+
+
+def rate_limit_angles(target_angles, current_angles, elapsed_s,
+                      max_rate_deg_s, max_step_deg=3, deadband_deg=2):
+    target = np.asarray(target_angles, dtype=float)
+    current = np.asarray(current_angles, dtype=float)
+    if target.shape != (6,) or current.shape != (6,):
+        raise ValueError("Servo positions must contain six angles")
+    if not np.all(np.isfinite(target)) or not np.all(np.isfinite(current)):
+        raise ValueError("Servo angles must be finite")
+    if elapsed_s < 0 or max_rate_deg_s <= 0 or max_step_deg <= 0:
+        raise ValueError("Rate-limit values must be positive")
+
+    step_limit = min(max_step_deg, max(1, int(max_rate_deg_s * elapsed_s)))
+    result = np.rint(current).astype(int)
+    for index in AUTO_JOINT_INDICES:
+        difference = target[index] - current[index]
+        if abs(difference) >= deadband_deg:
+            result[index] += int(np.sign(difference) * min(abs(difference), step_limit))
+    return result.tolist()
+
+
+def load_candidates(workspace):
+    source = ROOT / model_data["input"]
+    source_bytes = source.read_bytes()
+    if hashlib.sha256(source_bytes).hexdigest() != model_data.get("input_sha256"):
+        raise RuntimeError("V2 calibration data changed since model fitting")
+    excluded = set(model_data.get("excluded_pose_indices", []))
+    candidates = []
+    for sample in json.loads(source_bytes)["samples"]:
+        if sample["pose_index"] in excluded:
+            continue
+        gripper = sample["world_poses"].get("gripper_light")
+        if gripper is None or np.linalg.norm(gripper["std_m"]) * 1000 > 30:
+            continue
+        angles = sample["servo_angles"]
+        predicted = forward_kinematics(angles)
+        if project_hand_to_workspace(predicted, workspace)[1]:
+            continue  # Keep the gripper marker outside the hand tracking area.
+        candidates.append((sample["pose_index"], angles, predicted))
+    if not candidates:
+        raise RuntimeError("No calibrated gripper poses outside the hand area")
+    return candidates
+
+
+def choose_pose(hand, current_angles, candidates, min_distance_mm,
+                max_distance_mm, max_joint_change_deg):
+    choices = []
+    for index, angles, predicted in candidates:
+        distance_mm = float(np.linalg.norm(predicted - hand) * 1000)
+        if not min_distance_mm <= distance_mm <= max_distance_mm:
+            continue
+        joint_change = max(abs(a - b) for a, b in zip(angles[:5], current_angles[:5]))
+        if joint_change > max_joint_change_deg:
+            continue
+        choices.append((distance_mm, joint_change, index, angles, predicted))
+    if not choices:
+        return None
+    distance_mm, joint_change, index, angles, predicted = min(
+        choices, key=lambda item: (item[0], item[1])
+    )
+    return {"pose_index": index, "servo_angles": angles,
+            "predicted_gripper_base_m": predicted.tolist(),
+            "predicted_hand_distance_mm": distance_mm,
+            "max_joint_change_deg": joint_change}
+
+
+def confirm_in_camera(cameras, base_reference, captured_hand, workspace, plan):
+    import cv2
+    import hand_tracking as tracking
+
+    print("Camera window: m = move, s = skip, q = quit")
+    while True:
+        for camera in cameras:
+            tracking.process_camera(camera)
+        valid = [camera for camera in cameras if camera["display_valid"]]
+        board = tracking.fuse_world_positions(valid)
+        hand = point_in_base_frame(board, base_reference) if board is not None else None
+        stable = (hand is not None
+                  and project_hand_to_workspace(hand, workspace)[1]
+                  and np.linalg.norm(hand - captured_hand) * 1000 <= 30)
+        image = next((c["last_image"] for c in cameras if c["last_image"] is not None), None)
+        if image is not None:
+            view = image.copy()
+            cv2.putText(view, f"Pose {plan['pose_index']} | m move, s skip, q quit",
+                        (20, 35), cv2.FONT_HERSHEY_SIMPLEX, 0.75, (255, 255, 255), 2)
+            cv2.putText(view, "HAND STABLE" if stable else "HOLD HAND AT CAPTURED POSITION",
+                        (20, 70), cv2.FONT_HERSHEY_SIMPLEX, 0.65,
+                        (0, 255, 0) if stable else (0, 0, 255), 2)
+            cv2.imshow("Static hand target", view)
+        key = cv2.waitKey(1) & 0xFF
+        if key in (ord("q"), 27):
+            return "q"
+        if key == ord("s"):
+            return "s"
+        if key == ord("m") and stable:
+            return "m"
+
+
+def run_auto_follow(cameras, workspace, arduino, args, results):
+    import cv2
+    import hand_tracking as tracking
+
+    if not tracking.load_camera_calibration(cameras):
+        raise RuntimeError("Camera calibration missing")
+    saved_hash = workspace.get("camera_extrinsics_sha256")
+    current_hash = hashlib.sha256((ROOT / "camera_extrinsics.json").read_bytes()).hexdigest()
+    if saved_hash != current_hash:
+        raise RuntimeError("Camera calibration changed; capture marker 20 again with calibrate_workspace.py")
+    base_reference = workspace["base_reference_board_frame"]
+    point_in_base_frame([0, 0, 0], base_reference)
+    tracking.initialize_hsv_controls()
+    active = arduino is not None
+    smoothed_hand = None
+    last_valid_time = time.monotonic()
+    tracking_since = None
+    last_command_time = time.monotonic()
+    previous_update_time = last_command_time
+    current_angles = [BASE_CENTER_ANGLE, *args.fixed_arm_angles]
+    target_motion_active = False
+    camera_executor = ThreadPoolExecutor(max_workers=len(cameras))
+    print("Base-only follow: shoulder, elbow, and wrist stay fixed.")
+    print("Base sweep:", BASE_CENTER_ANGLE - args.base_swing_deg,
+          "to", BASE_CENTER_ANGLE + args.base_swing_deg, "degrees")
+    print("Automatic following starts after START when the hand is stable inside the area")
+    print("Camera window: a = pause/resume, q = quit")
+
+    while True:
+        # Camera waits and hand inference run concurrently; sequential waits
+        # made the hand target update in irregular bursts with two cameras.
+        frame_jobs = [
+            camera_executor.submit(tracking.process_camera, camera)
+            for camera in cameras
+        ]
+        for job in frame_jobs:
+            job.result()
+        valid = [camera for camera in cameras if camera["display_valid"]]
+        board = tracking.fuse_world_positions(valid)
+        hand = point_in_base_frame(board, base_reference) if board is not None else None
+        inside = hand is not None and project_hand_to_workspace(hand, workspace)[1]
+        now = time.monotonic()
+        elapsed_s = max(0.0, now - previous_update_time)
+        previous_update_time = now
+        if inside:
+            if tracking_since is None:
+                tracking_since = now
+            last_valid_time = now
+            smoothed_hand = smooth_position(
+                hand, smoothed_hand, elapsed_s, args.filter_time_constant
+            )
+        else:
+            tracking_since = None
+            if now - last_valid_time > 0.5:
+                smoothed_hand = None
+
+        target_angles = None
+        target_invalid_reason = "HAND NOT TRACKED INSIDE AREA"
+
+        if inside and smoothed_hand is not None:
+            base_target = base_target_for_hand(
+                smoothed_hand,
+                workspace,
+                swing_deg=args.base_swing_deg,
+                direction=args.base_direction,
+            )
+            if base_target is None:
+                target_invalid_reason = "HAND OUTSIDE TRACKING WIDTH"
+            else:
+                target_angles = [base_target, *args.fixed_arm_angles]
+
+        image = next((c["last_image"] for c in cameras if c["last_image"] is not None), None)
+        if image is not None:
+            view = image.copy()
+            mode = (
+                ("ACTIVE" if inside else "WAITING FOR HAND") if active else "PAUSED"
+            ) if arduino else "PREVIEW"
+            cv2.putText(view, f"HAND-DRIVEN BASE FOLLOW {mode} | a toggle, q quit", (20, 35),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.75, (0, 255, 0) if active else (0, 0, 255), 2)
+            status = "HAND INSIDE" if inside else "HAND OUTSIDE / NOT TRACKED"
+            cv2.putText(view, status, (20, 70), cv2.FONT_HERSHEY_SIMPLEX, 0.65,
+                        (0, 255, 0) if inside else (0, 0, 255), 2)
+           
+                
+            if target_angles is not None:
+                cv2.putText(
+                    view,
+                    f"Base target: {target_angles[0]} deg",
+                    (20, 105),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.65,
+                    (255, 255, 255),
+                    2
+                )
+
+            else:
+
+                cv2.putText(
+                    view,
+                    target_invalid_reason,
+                    (20, 105),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.65,
+                    (0, 0, 255),
+                    2
+                )
+                
+            cv2.putText(
+                view,
+                f"Current: {current_angles[:5]}",
+                (20, 140),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.65,
+                (255, 255, 255),
+                2
+            )
+
+            camera_fps = [camera["fps"] for camera in cameras if camera["fps"] > 0]
+            if camera_fps:
+                cv2.putText(
+                    view,
+                    f"Tracking FPS: {min(camera_fps):.1f}",
+                    (20, 175),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.55,
+                    (255, 255, 255),
+                    2,
+                )
+
+            cv2.imshow("Static hand target", view)
+
+        key = cv2.waitKey(1) & 0xFF
+        if key in (ord("q"), 27):
+            camera_executor.shutdown(wait=True)
+            return
+        if key == ord("a") and arduino is not None:
+            active = not active
+            if not active:
+                from validate_robot_kinematics import send_command
+                send_command(arduino, "HOLD", "ARM_HELD")
+                last_command_time = time.monotonic()
+                target_motion_active = False
+            print("Automatic following", "active" if active else "paused")
+
+        if active and arduino is not None and target_angles is None and target_motion_active:
+            from validate_robot_kinematics import send_command
+            send_command(arduino, "HOLD", "ARM_HELD")
+            last_command_time = time.monotonic()
+            target_motion_active = False
+            continue
+
+        if target_angles is None or tracking_since is None:
+            continue
+
+        if now - tracking_since < 0.10:
+            continue
+
+        if arduino is not None and not active:
+            continue
+        command_elapsed_s = now - last_command_time
+        if command_elapsed_s < args.command_interval:
+            continue
+        # Send the mapped base setpoint directly. Rate limiting here made
+        # the physical base lag behind the tracked hand; the firmware moves
+        # only the base and the servo itself controls its travel speed.
+        next_angles = target_angles.copy()
+        if next_angles == current_angles:
+            continue
+        
+        if arduino is None:
+            current_angles = next_angles.copy()
+            last_command_time = time.monotonic()
+
+            print("SIMULATED ANGLES:", current_angles)
+
+            continue
+        from validate_robot_kinematics import send_command
+        # A BASE command is enforced by firmware to move only the turntable.
+        command = f"BASE,{next_angles[0]}"
+        print("Sending target:", command)
+        send_command(arduino, command, "BASE_OK")
+        current_angles = next_angles
+        target_motion_active = True
+        last_command_time = time.monotonic()
+        results.append({"timestamp": time.time(), "hand_base_m": smoothed_hand.tolist(),
+                        "target_angles": target_angles, "commanded_angles": next_angles,
+                        "command_interval_s": command_elapsed_s,
+                        "mode": "base_only_hand_follow"})
+        print("Accepted target angles:", next_angles)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--execute", action="store_true", help="Enable robot movement after START")
+    parser.add_argument("--auto", action="store_true",
+                        help="Rotate only the base with the hand; keep the other arm joints fixed")
+    parser.add_argument("--fixed-arm-angles", nargs=5, type=int,
+                        default=[90, 50, 20, 90, 73],
+                        metavar=("SHOULDER", "ELBOW", "WRIST_VER", "WRIST_ROT", "GRIPPER"),
+                        help="Fixed pose used during base-only follow")
+    parser.add_argument("--base-swing-deg", type=int, default=BASE_SWING_DEG,
+                        help="Maximum base rotation from center (default: 45 degrees)")
+    parser.add_argument("--base-direction", type=int, choices=(-1, 1), default=BASE_FOLLOW_DIRECTION,
+                        help="Set to -1 if the base turns opposite to the hand")
+    parser.add_argument("--shoulder-range", nargs=2, type=int, default=[75, 105], metavar=("MIN", "MAX"))
+    parser.add_argument("--elbow-range", nargs=2, type=int, default=[75, 105], metavar=("MIN", "MAX"))
+    parser.add_argument("--port", default="/dev/cu.usbmodem21201")
+    parser.add_argument("--min-hand-distance-mm", type=float, default=150)
+    parser.add_argument("--max-hand-distance-mm", type=float, default=500)
+    parser.add_argument("--max-joint-change-deg", type=float, default=15)
+    parser.add_argument("--filter-time-constant", type=float, default=0.04,
+                        help="Hand-position filter time constant in seconds")
+    parser.add_argument("--command-interval", type=float, default=0.05,
+                        help="Minimum time between incremental servo targets")
+    args = parser.parse_args()
+    fixed_limits = [(15, 165), (15, 165), (15, 165), (15, 165), (10, 73)]
+    if args.auto:
+        for angle, (minimum, maximum) in zip(args.fixed_arm_angles, fixed_limits):
+            if not minimum <= angle <= maximum:
+                parser.error(
+                    f"Fixed arm angles must stay within {minimum}-{maximum} degrees"
+                )
+    if not 1 <= args.base_swing_deg <= BASE_SWING_DEG:
+        parser.error(f"--base-swing-deg must be between 1 and {BASE_SWING_DEG}")
+    if args.max_joint_change_deg <= 0:
+        parser.error("--max-joint-change-deg must be positive")
+    if args.filter_time_constant <= 0 or args.command_interval <= 0:
+        parser.error("Filter time and command interval must be positive")
+    for label, angle_range in (("Shoulder", args.shoulder_range), ("Elbow", args.elbow_range)):
+        if not (65 <= angle_range[0] < angle_range[1] <= 115):
+            parser.error(f"{label} range must increase within the calibrated 65-115 degrees")
+
+    print("\nMODE:", "BASE-ONLY HARDWARE FOLLOW" if args.execute and args.auto
+          else "HARDWARE STEP TEST" if args.execute else "PREVIEW ONLY")
+    if args.execute:
+        print("Automatic mode rotates only the base; step mode requires m for each movement." if args.auto
+              else "Each arm movement requires a separate m confirmation.")
+        if args.auto:
+            print("Shoulder, elbow, and wrist remain at the fixed angles.")
+    else:
+        print("No Arduino commands will be sent.")
+
+    workspace = load_workspace()
+    candidates = []
+
+    if args.auto:
+        print("Automatic mode maps hand position across workspace width to base angle")
+
+    else:
+        if model_data.get("coordinate_frame") != "base_marker_20":
+            raise RuntimeError("V2 model must use base marker 20 coordinates")
+        source = ROOT / model_data["input"]
+        current_hash = hashlib.sha256(source.read_bytes()).hexdigest()
+        if current_hash != model_data.get("input_sha256"):
+            raise RuntimeError(
+                "V2 calibration data changed since model fitting"
+            )
+        candidates = load_candidates(workspace)
+
+        print(
+            f"{len(candidates)} measured gripper poses "
+            "outside the hand tracking area"
+        )
+
+    import hand_tracking as tracking
+    _, cameras = tracking.initialize_cameras()
+    arduino = None
+    results = []
+    current_angles = HOME.copy()
+    try:
+        if args.execute:
+            import serial
+            from validate_robot_kinematics import send_command
+
+            if input("Type START to enable supervised movement: ").strip() != "START":
+                return
+            # Opening an Uno serial port with DTR high resets it. Set DTR/RTS
+            # low before opening so Braccio.begin() does not re-home the arm
+            # and disturb the fixed downward-facing pose.
+            arduino = serial.Serial()
+            arduino.port = args.port
+            arduino.baudrate = 115200
+            arduino.timeout = 0.5
+            arduino.dtr = False
+            arduino.rts = False
+            arduino.open()
+            time.sleep(3)
+            send_command(arduino, "PING", "PONG")
+            if args.auto:
+                send_command(arduino, f"BASE,{BASE_CENTER_ANGLE}", "BASE_OK")
+            else:
+                send_command(arduino, "HOME", "ARM HOME")
+
+        if args.auto:
+            run_auto_follow(cameras, workspace, arduino, args, results)
+            return
+
+        first_capture = True
+        while True:
+            print("Hold hand still inside yellow area and press SPACE in the camera window; q quits")
+            hand, base_reference, hand_std_mm = capture_stationary_hand(
+                cameras, initialize_controls=first_capture
+            )
+            first_capture = False
+            plan = choose_pose(hand, current_angles, candidates,
+                               args.min_hand_distance_mm, args.max_hand_distance_mm,
+                               args.max_joint_change_deg)
+            if plan is None:
+                closest = min(
+                    candidates,
+                    key=lambda item: np.linalg.norm(item[2] - hand),
+                )
+                closest_mm = float(np.linalg.norm(closest[2] - hand) * 1000)
+                print(
+                    "No eligible pose: nearest measured gripper pose",
+                    closest[0], f"is {closest_mm:.1f} mm from the hand."
+                )
+                print(
+                    f"Required distance: {args.min_hand_distance_mm:.0f}-"
+                    f"{args.max_hand_distance_mm:.0f} mm; maximum joint change: "
+                    f"{args.max_joint_change_deg:.0f} degrees."
+                )
+                continue
+            predicted = np.asarray(plan["predicted_gripper_base_m"])
+            print("Hand [cm]:", np.round(hand * 100, 1))
+            print("Planned gripper [cm]:", np.round(predicted * 100, 1))
+            print("Pose", plan["pose_index"], "angles", plan["servo_angles"],
+                  "hand distance [mm]", round(plan["predicted_hand_distance_mm"], 1))
+            if plan["servo_angles"] == current_angles:
+                print("Robot is already at this selected pose; move the hand to another position")
+                continue
+
+            if not args.execute:
+                current_angles = plan["servo_angles"]
+                continue
+
+            answer = confirm_in_camera(cameras, base_reference, hand, workspace, plan)
+            if answer == "q":
+                break
+            if answer != "m":
+                continue
+
+            command = "ARM," + ",".join(map(str, plan["servo_angles"]))
+            send_command(arduino, command, "ARM_OK")
+            current_angles = plan["servo_angles"]
+            time.sleep(2)
+            try:
+                measured, marker_std_mm = measure_gripper_after_move(cameras, base_reference)
+            except RuntimeError as error:
+                print("Gripper measurement failed:", error)
+                continue
+            row = {"hand_base_m": hand.tolist(), "hand_std_mm": hand_std_mm,
+                   "plan": plan, "measured_gripper_base_m": measured.tolist(),
+                   "marker_std_mm": marker_std_mm,
+                   "gripper_prediction_error_mm": float(np.linalg.norm(measured - predicted) * 1000),
+                   "measured_hand_distance_mm": float(np.linalg.norm(measured - hand) * 1000)}
+            results.append(row)
+            print("Measured gripper [cm]:", np.round(measured * 100, 1))
+            print("Prediction error [mm]:", round(row["gripper_prediction_error_mm"], 1))
+
+    except KeyboardInterrupt:
+        print("Follow test stopped")
+    finally:
+        if arduino is not None:
+            try:
+                from validate_robot_kinematics import send_command
+                send_command(arduino, "STOP", "ARM_STOPPED")
+            except Exception as error:
+                print("STOP not confirmed:", error)
+            arduino.close()
+        for camera in cameras:
+            camera["hand_detector"].close()
+            camera["pipeline"].stop()
+        import cv2
+        cv2.destroyAllWindows()
+        if results:
+            output = ROOT / "validation_results" / f"hand_follow_steps_{time.strftime('%Y%m%d_%H%M%S')}.json"
+            output.parent.mkdir(exist_ok=True)
+            output.write_text(json.dumps({
+                "coordinate_frame": "base_marker_20",
+                "model_sha256": hashlib.sha256((ROOT / "arm_kinematics_v2.json").read_bytes()).hexdigest(),
+                "steps": results,
+            }, indent=2))
+            print("Saved:", output)
+
+
+if __name__ == "__main__":
+    main()

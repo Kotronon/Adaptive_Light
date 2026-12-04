@@ -1,0 +1,4 @@
+.venv
+.vscode/
+build/
+validation_results/
